@@ -2,6 +2,57 @@
 <html lang="ko" data-design="teal">
 <head>
 <meta charset="utf-8">
+<script id="router">
+(()=>{
+ 'use strict';
+ const local=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
+ const panel=()=>/^\/viewanalytics(?:\/(?:index\.html)?)?$/.test(location.pathname)||location.hash==='#viewanalytics'||
+  (local&&location.hash!=='#cv'&&location.hash!=='#top'&&location.pathname!=='/cv/');
+ const initial=panel();
+ if(initial){
+  document.documentElement.setAttribute('data-stats','');
+  document.documentElement.hidden=true;
+  const robots=document.createElement('meta');robots.name='robots';robots.content='noindex,nofollow,noarchive,nosnippet';document.head.append(robots);
+ }
+ window.addEventListener('hashchange',()=>{if(panel()!==initial)location.reload()});
+})();
+</script>
+<script>
+if(!document.documentElement.hasAttribute("data-stats")){
+// Measure one live top-level CV document. No tag loads from a file, preview or other site.
+(()=>{
+ 'use strict';
+ if(location.origin!=='https://minseokstevekoo.github.io'||window.self!==window.top||
+    !['/','/index.html'].includes(location.pathname)||window.__cvPageMeasured)return;
+ if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
+ const id='G-V0QRLZWPNQ';
+ if(window['ga-disable-'+id]===true)return;
+ function init(){
+  if(window.__cvPageMeasured||document.prerendering)return;
+  window.__cvPageMeasured=true;
+  const landing=new URL('/',location.origin);
+  const language=new URLSearchParams(location.search).get('lang');
+  if(language==='ko'||language==='en')landing.searchParams.set('lang',language);
+  let ref='';
+  try{const url=new URL(document.referrer);if(['https:','http:'].includes(url.protocol))ref=url.origin+'/'}catch{}
+  window.dataLayer=window.dataLayer||[];
+  const gtag=window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',id,{
+   send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,
+   page_location:landing.href,page_referrer:ref,cookie_domain:location.hostname,cookie_flags:'SameSite=Lax;Secure'
+  });
+  const script=document.createElement('script');
+  script.async=true;script.referrerPolicy='origin';
+  script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  document.head.appendChild(script);
+ }
+ if(document.prerendering)document.addEventListener('prerenderingchange',init,{once:true});
+ else init();
+})();
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>구민석 | Curriculum Vitae (CV)</title>
 <meta name="description" content="구민석 · 바이오메디컬공학 석·박사통합과정 수료 · 성균관대학교 소노케어 연구실 (Sonocare Lab)">
@@ -261,7 +312,7 @@ html[data-design=teal] .date{grid-column:1;grid-row:1;justify-self:start;white-s
 <ul class="entries selected"><li><div class="entry"><strong class="entry-title"><span lang="en" class="english">National Talent Award of Korea <span lang="ko" class="kname">(대한민국 인재상)</span></span><span lang="ko" class="korean">대한민국 인재상 · 교육부장관상</span></strong>
 <div class="sub"><span lang="en" class="english">Minister of Education Award <span lang="ko" class="kname">(교육부장관상)</span> · Ministry of Education and Korea Student Aid Foundation</span><span lang="ko" class="korean">교육부 · 한국장학재단</span></div>
 <div class="note"><span lang="en" class="english">One of South Korea’s most prestigious national honors, recognizing only 60 outstanding young individuals nationwide each year for their exceptional achievements, creativity, and contributions to society.</span><span lang="ko" class="korean">대한민국 최고 권위의 청년 인재상 중 하나로, 탁월한 성취와 창의성, 사회 발전에 대한 기여를 종합적으로 평가하여 매년 대학생·청년 일반 부문에서 전국 단 60명을 선발하여 수여.</span></div></div><span class="date">2026</span></li>
-<li><div class="entry"><strong class="entry-title"><span lang="en" class="english">ASK Young Scientist Grant</span><span lang="ko" class="korean">국제음향학회 (ICA 2022) 젊은 과학자 연구지원금 (ASK Young Scientist Grant)</span></strong>
+<li><div class="entry"><strong class="entry-title"><span lang="en" class="english">ASK Young Scientist Grant <span lang="ko" class="kname">(젊은 과학자 연구지원금)</span></span><span lang="ko" class="korean">국제음향학회 (ICA 2022) 젊은 과학자 연구지원금 (ASK Young Scientist Grant)</span></strong>
 <div class="sub"><span lang="en" class="english">24th International Congress on Acoustics (ICA 2022) · Acoustical Society of Korea</span><span lang="ko" class="korean">제24회 국제음향학회(ICA 2022) · 한국음향학회</span></div>
 <div class="note"><span lang="en" class="english">One of 22 recipients among 982 participants from 44 countries.</span><span lang="ko" class="korean">44개국 참가자 982명 중 22명 선정</span></div></div><span class="date">2022</span></li></ul></div>
 <div class="subset"><h3><span lang="en" class="english">Other Honors &amp; Awards</span><span lang="ko" class="korean">기타 수상 및 장학 내역</span></h3>
@@ -435,8 +486,9 @@ html[data-design=teal] .date{grid-column:1;grid-row:1;justify-self:start;white-s
 </main>
 <footer><span>© <span lang="en" class="english">Minseok Koo</span><span lang="ko" class="korean">구민석</span></span><a href="#top"><span lang="en" class="english">Back to Top</span><span lang="ko" class="korean">맨 위로</span></a></footer>
 <dialog aria-label="Photo gallery · 사진 보기"><div class="viewer"><div class="toolbar"><span class="count"></span><button type="button" data-do="close"><span lang="en" class="english">Close</span><span lang="ko" class="korean">닫기</span> <span aria-hidden="true">×</span></button></div><img class="large" alt=""><div class="toolbar controls"><button type="button" data-do="prev"><span lang="en" class="english">Previous</span><span lang="ko" class="korean">이전</span></button><span class="description" aria-live="polite" aria-atomic="true"></span><button type="button" data-do="next"><span lang="en" class="english">Next</span><span lang="ko" class="korean">다음</span></button></div></div></dialog>
-<script type="application/json" id="cv-data">{"version":7,"profile":{"name":["Minseok Koo","구민석"],"role":["Combined M.S./Ph.D. Candidate in Biomedical Engineering","바이오메디컬공학 석·박사통합과정 수료"],"lab":["Sonocare Lab, Sungkyunkwan University (SKKU)","성균관대학교 소노케어 연구실 (Sonocare Lab)"],"dept":["Department of Intelligent Precision Healthcare Convergence","지능형정밀헬스케어융합전공"],"advisor":["Advisor: Jinhyoung Park, Ph.D.","지도교수: 박진형 교수님"],"bio":["Focused Ultrasound Neuromodulation \u0026 Focus Ultrasound-Mediated Drug Delivery via BBB Opening","집속초음파를 이용한 신경조절 및 혈뇌장벽(BBB) 개방을 통한 약물 전달"],"email":"minseokkoo@g.skku.edu","linkedin":"https://www.linkedin.com/in/minseok-koo-ba7445129/","scholar":"https://scholar.google.com/citations?user=bGdmkn4AAAAJ\u0026hl=ko"},"education":[{"date":["Mar 2020 – Present","2020. 03 – 현재"],"title":["Sungkyunkwan University","성균관대학교"],"sub":["Combined M.S./Ph.D. Program in Biomedical Engineering","지능형정밀헬스케어융합전공 바이오메디컬공학 석·박사통합과정"],"note":["Department of Intelligent Precision Healthcare Convergence · Coursework completed · Expected August 2027","수료 · 2027년 8월 졸업 예정"],"link":["",""],"url":""},{"date":["Sep 2015 – Apr 2019","2015. 09 – 2019. 04"],"title":["University of Pittsburgh","피츠버그대학교 (University of Pittsburgh)"],"sub":["B.S.E. in Bioengineering, Swanson School of Engineering · Graduated in 3.5 years","의공학과(Bioengineering) 공학사 · 3.5년 조기 졸업"],"note":["Bioengineering Ranked #12 (Tied with Columbia, Northwestern, WashU)","의공학 분야 미국 공동 12위 (컬럼비아대, 노스웨스턴대, 세인트루이스 워싱턴대와 동률)"],"link":["U.S. News, 2018 Best Graduate Schools","U.S. News 2018 대학원 평가"],"url":"https://news.engineering.pitt.edu/pitts-bioengineering-and-industrial-engineering-programs-move-up-in-2018-us-news-and-world-report-graduate-school-rankings/"},{"date":["Aug 2013 – May 2015","2013. 08 – 2015. 05"],"title":["Missouri Academy of Science, Mathematics and Computing","미주리 과학 영재학교 (Missouri Academy of Science, Mathematics and Computing)"],"sub":["Associate of Science (A.S.) - NW Missouri State University","이학 준학사 (A.S.) - 노스웨스트미주리주립대학교"],"note":["Two-year early-enterance-to-college program",""],"link":["",""],"url":""}],"selected":[{"date":["2026","2026"],"title":["National Talent Award of Korea (대한민국 인재상)","대한민국 인재상 · 교육부장관상"],"sub":["Minister of Education Award (교육부장관상) · Ministry of Education and Korea Student Aid Foundation","교육부 · 한국장학재단"],"note":["One of South Korea’s most prestigious national honors, recognizing only 60 outstanding young individuals nationwide each year for their exceptional achievements, creativity, and contributions to society.","대한민국 최고 권위의 청년 인재상 중 하나로, 탁월한 성취와 창의성, 사회 발전에 대한 기여를 종합적으로 평가하여 매년 대학생·청년 일반 부문에서 전국 단 60명을 선발하여 수여."],"link":["",""],"url":""},{"date":["2022","2022"],"title":["ASK Young Scientist Grant","국제음향학회 (ICA 2022) 젊은 과학자 연구지원금 (ASK Young Scientist Grant)"],"sub":["24th International Congress on Acoustics (ICA 2022) · Acoustical Society of Korea","제24회 국제음향학회(ICA 2022) · 한국음향학회"],"note":["One of 22 recipients among 982 participants from 44 countries.","44개국 참가자 982명 중 22명 선정"],"link":["",""],"url":""}],"awards":[{"date":["2027","2027"],"title":["Outstanding Reviewer of the Year","올해의 우수 리뷰어상 (Outstanding Reviewer of the Year)"],"sub":["Current Pharmaceutical Analysis · JIF 3.6 · SCIE · Scopus","Current Pharmaceutical Analysis · JIF 3.6 · SCIE · Scopus 등재"],"note":["Selected as recipient · Award to be presented in early 2027","수상 확정 · 2027년 초 시상 예정"],"link":["",""],"url":""},{"date":["2025","2025"],"title":["Outstanding Oral Presentation Award","우수 구두 발표상"],"sub":["Spring Conference of the Korean Society of Medical and Biological Engineering (KOSOMBE)","대한의용생체공학회 춘계학술대회"],"note":["",""],"link":["",""],"url":""},{"date":["2025","2025"],"title":["Outstanding ePoster Award, Silver","우수 포스터 발표상 · 은상"],"sub":["56th Annual Congress of the Korean Society of Ultrasound in Medicine (KSUM)","제56차 대한초음파의학회 학술대회 (KSUM)"],"note":["",""],"link":["",""],"url":""},{"date":["2023","2023"],"title":["Outstanding Poster Award","우수 포스터 발표상"],"sub":["9th Annual Meeting of the Korean Society of Therapeutic Ultrasound (KSTU)","대한치료초음파학회 제9차 학술대회"],"note":["",""],"link":["",""],"url":""},{"date":["2023","2023"],"title":["Selected as Scientist Who Make Korea Shine (Hanbitsa, 한빛사 · 한국을 빛내는 사람들)","한빛사(한국을 빛내는 사람들) 선정"],"sub":["Biological Research Information Center (BRIC)","생물학연구정보센터(BRIC)"],"note":["",""],"link":["",""],"url":""},{"date":["2022","2022"],"title":["Outstanding Oral Presentation Award","우수 구두 발표상"],"sub":["Annual General Meeting and Fall Conference of the Acoustical Society of Korea","한국음향학회 정기총회 및 추계학술발표대회"],"note":["",""],"link":["",""],"url":""},{"date":["2021","2021"],"title":["Excellence Award, SKKU Graduate Student Research Paper Competition (성균관대학교 대학원생 논문대상 우수상)","성균관대학교 대학원생 논문대상 우수상"],"sub":["Sungkyunkwan University · Science and Engineering · KRW 5 million","성균관대학교 · 이공계열 · 상금 500만 원"],"note":["",""],"link":["",""],"url":""},{"date":["2020 – 2023","2020 – 2023"],"title":["BK21 and Undergraduate Research Program Scholarships","BK21 및 학부생 연구 프로그램(URP) 장학금"],"sub":["Sungkyunkwan University","성균관대학교"],"note":["BK21 research scholarships, teaching and research assistantships, a university scholarship, an interdisciplinary fellowship, and a URP award for outstanding mentorship.","BK21 연구장려·TA/RA·연구몰입·육성 교내 장학금, 융합전공 펠로우십 및 URP 지도 우수 장학금"],"link":["",""],"url":""}],"selectedExperience":[{"date":["Mar 2020 – Present","2020. 03 – 현재"],"title":["Sungkyunkwan University","성균관대학교"],"sub":["Graduate Researcher · Sonocare Lab, Jinhyoung Park","대학원 연구원 · 박진형 교수 소노케어 연구실"],"note":["Design, simulate, fabricate, and test ultrasound transducers and systems for neuromodulation and blood–brain barrier opening.\nCompleted Korea’s Technical Research Personnel program as a Research Associate at the Analog/RF Circuits and Systems Research Center and the Institute for Intelligent Precision Healthcare (Dec 2023 – Dec 2026).","신경조절 및 혈뇌장벽 개방용 초음파 변환자와 시스템 설계, 시뮬레이션, 제작 및 성능 평가 수행\n전문연구요원 (2023. 12 – 2026. 12): 아날로그RF회로 및 시스템연구센터, 지능형정밀헬스케어연구소"],"link":["",""],"url":""},{"date":["Jul 2022 – Present","2022. 07 – 현재"],"title":["ClearPoint Neuro, Inc.","ClearPoint Neuro, Inc."],"sub":["Technology Transfer and Joint Research · Focused Ultrasound Systems","기술이전 및 공동 연구 · 집속초음파 시스템"],"note":["Led the development of a focused ultrasound system for brain drug delivery, from prototype design to preclinical validation in large animals.","뇌 약물 전달용 집속초음파 시스템 초기 설계, 변환자 및 구동 시스템 제작, 대동물 전임상 검증 주도"],"link":["Press Release : ClearPoint Neuro and SKKU Enter a 10-Year Focused Ultrasound Development Partnership","보도자료 · 클리어포인트 뉴로와 성균관대학교, 10년간 집속초음파 기술개발 협력"],"url":"https://ir.clearpointneuro.com/news-events/press-releases/detail/1153/clearpoint-neuro-enters-into-10-year-focused-ultrasound"},{"date":["May 2025 – Present","2025. 05 – 현재"],"title":["Institute for Basic Science (IBS)","기초과학연구원(IBS) 대전 본원"],"sub":["Student Researcher · Cognitive Glioscience Group, Center for Memory and Glioscience","연수 학생 · 기억 및 교세포 연구단 인지 및 교세포과학 연구그룹"],"note":["Investigate how focused ultrasound affects neurons and astrocytes, under the supervision of Joo Min Park and C. Justin Lee.","박주민 교수·이창준 단장과 집속초음파의 신경세포 및 별아교세포 활동 조절 기전 공동 연구"],"link":["",""],"url":""},{"date":["Mar – Sep 2023","2023. 03 – 2023. 09"],"title":["University of Southern California","University of Southern California"],"sub":["Visiting Research Scholar (J-1) · Qifa Zhou Research Group","방문 연구원(J-1) · Qifa Zhou 교수 연구팀"],"note":["Conducted six months of collaborative research through a biomedical training program supported by the Korean Ministry of Health and Welfare and SKKU.","보건복지부·성균관대학교 바이오메디컬 글로벌 인재양성사업 선발 및 6개월간 공동 연구 수행"],"link":["",""],"url":""},{"date":["Mar – Sep 2017","2017. 03 – 2017. 09"],"title":["Siemens Healthineers","지멘스 헬시니어스 (Siemens Healthineers)"],"sub":["Software Engineering Intern · Ultrasound Division","초음파사업부 소프트웨어팀 (HC US SUSKO PLM Applications) 인턴"],"note":["Supported software development and tested system integration, clinical workflows, and release builds for the ACUSON Juniper ultrasound system.","ACUSON Juniper 초음파 시스템 소프트웨어 개발 지원 및 기능·검사 흐름·시스템 통합·빌드 승인 시험 수행"],"link":["",""],"url":""}],"experience":[{"date":["Mar 2016 – Apr 2019","2016. 03 – 2019. 04"],"title":["University of Pittsburgh","피츠버그대학교 (University of Pittsburgh)"],"sub":["Undergraduate Researcher · Radiofrequency Research Facility","학부 연구생 · 고주파(RF) 연구시설"],"note":["Worked with Dr. Tamer S. Ibrahim on multichannel RF head coils for 7 T MRI, assisted with scanning, and developed image processing workflows.","Tamer S. Ibrahim 교수 지도 아래 7 T MRI용 다채널 RF 헤드 코일 제작, 영상 획득 지원 및 영상 처리 연구 수행"],"link":["",""],"url":""},{"date":["Jan – Apr 2019","2019. 01 – 2019. 04"],"title":["University of Pittsburgh","피츠버그대학교 (University of Pittsburgh)"],"sub":["Undergraduate Researcher · Medical Diagnostics and Cardiovascular Engineering (MeDCaVE) Lab","학부 연구생 · 의료진단 및 심혈관공학 연구실(MeDCaVE)"],"note":["Worked with Dr. Prahlad G. Menon to model stroke risk using the shape and size of the left atrial appendage on chest CT scans.","Prahlad G. Menon 교수 지도 아래 흉부 CT의 좌심방이 형태·크기 분석을 바탕으로 뇌졸중 위험 예측 모델 개발"],"link":["",""],"url":""},{"date":["Jan – Apr 2016","2016. 01 – 2016. 04"],"title":["University of Pittsburgh","피츠버그대학교 (University of Pittsburgh)"],"sub":["Undergraduate Researcher · Department of Mechanical Engineering","학부 연구생 · 기계공학과"],"note":["Designed a lightweight rail system for nondestructive inspection of steel slabs with an electromagnetic acoustic transducer under Dr. Calixto I. Garcia.","Calixto I. Garcia 교수 지도 아래 전자기음향변환기를 이용한 강철 슬래브 내부 비파괴 검사용 경량 레일 설계"],"link":["",""],"url":""},{"date":["Jun – Jul 2015","2015. 06 – 2015. 07"],"title":["Seoul St. Mary’s Hospital","가톨릭대학교 서울성모병원"],"sub":["Doctor Shadowing · Department of Radiology","의사 동행 실습 인턴 · 영상의학과"],"note":["Shadowed neuroradiologists and thoracic radiologists and observed neurointerventional procedures.","신경두경부·흉부 영상의학 분야 의사 동행 실습 및 뇌혈관 중재술 참관"],"link":["",""],"url":""},{"date":["Jun – Jul 2015","2015. 06 – 2015. 07"],"title":["Hankuk Academy of Foreign Studies (HAFS)","용인한국외국어대학교부설고등학교(HAFS)"],"sub":["English and Mathematics Instructor and Mentor · HAFS Global Camp","영어·수학 강사 및 멘토 · HAFS 글로벌 캠프"],"note":["Taught English and mathematics and mentored a class throughout the month-long program.","1개월간 영어·수학 강의 및 담당 학급 학생 멘토링 수행"],"link":["",""],"url":""}],"representative":[{"title":["Bidirectional Neuronal Control of Epileptiform Activity by Repetitive Transcranial Focused Ultrasound Stimulations","반복적 경두개 집속초음파 자극을 통한 뇌전증성 신경활동의 양방향 조절"],"author":"Taewon Choi†, Minseok Koo†, Jaesoon Joo, Taekyung Kim, Young-Min Shon, and Jinhyoung Park.","journal":"Advanced Science","year":"2024","doi":"10.1002/advs.202302404","jif":"14.3","top":"8","q":"Q1"}],"papers":[{"title":["Ultrasonic repression of TRPA1-dependent astrocyte reactivity confers neuroprotection in models of Lewy body dementia","루이소체 치매 모델에서 초음파에 의한 TRPA1 의존성 별아교세포 반응 억제와 신경 보호 효과"],"author":"Ji Hun Kim†, Keunhyung Lee†, Minseok Koo, et al.","journal":"Translational Neurodegeneration","year":"2026","doi":"10.1186/s40035-026-00544-6","jif":"19.1","top":"1.7","q":"Q1"},{"title":["Harnessing theta-gamma coupled brainwaves using ultrasound for spinal astrocyte revitalization and sustained neuropathic pain relief in mice","초음파로 유도한 세타–감마 결합 뇌파를 통한 척수 별아교세포 기능 회복과 생쥐의 신경병증성 통증 완화"],"author":"Tien Thuy Phan†, Sangyep Shin†, Ho Jeong Kim, …, Minseok Koo, et al.","journal":"Nature Communications","year":"2026","doi":"10.1038/s41467-025-66980-6","jif":"18.1","top":"5.4","q":"Q1"},{"title":["Blood–brain barrier opening with Golay-coded ultrasound to improve therapeutic consistency in glioblastoma models","골레이 부호화 초음파를 이용한 혈뇌장벽 개방과 교모세포종 모델에서의 치료 일관성 향상"],"author":"Seoyun Chang†, Taekyu Jang†, Hyochul Lee†, Minseok Koo, et al.","journal":"Drug Delivery","year":"2025","doi":"10.1080/10717544.2025.2592940","jif":"8.0","top":"6.6","q":"Q1"},{"title":["Therapeutic Quadrisected Annular Array for Improving Magnetic Resonance Compatibility","자기공명영상 호환성을 높이기 위한 치료용 사분할 환형 어레이"],"author":"Seoyun Chang†, Hyunkyung Na†, Minseok Koo, et al.","journal":"IEEE Transactions on Biomedical Engineering","year":"2022","doi":"10.1109/TBME.2021.3090986","jif":"4.8","top":"38","q":"Q2"},{"title":["Analysis of hippocampal subfields in sickle cell disease using ultrahigh field MRI","초고자장 MRI를 이용한 겸상적혈구병 환자의 해마 세부 영역 분석"],"author":"Tales Santini, Minseok Koo, Nadim Farhat, et al.","journal":"NeuroImage: Clinical","year":"2021","doi":"10.1016/j.nicl.2021.102655","jif":"4.9","top":"30","q":"Q2"},{"title":["In-vivo and numerical analysis of the eigenmodes produced by a multi-level Tic-Tac-Toe head transmit array for 7 Tesla MRI","7 T MRI용 다층 Tic-Tac-Toe 송신 헤드 코일의 고유 모드에 관한 생체 내 실험 및 수치 해석"],"author":"Tales Santini, Yujuan Zhao, Sossena Wood, …, Minseok Koo, et al.","journal":"PLOS ONE","year":"2018","doi":"10.1371/journal.pone.0206127","jif":"2.8","top":"19.42","q":"Q1"}],"preprints":[{"title":["Selective ultrasonic suppression of pathological brain hyperactivity via an endogenous CAV3–NCX1 axis","내인성 CAV3–NCX1 경로를 매개로 한 초음파의 병적 뇌 과활성 선택적 억제"],"author":"Keunhyung Lee†, Jung Moo Lee†, Ho-Jeong Kim†, Minseok Koo†, et al.","journal":"bioRxiv","year":"2026","doi":"10.64898/2026.11.11.765847","status":["Preprint · Under review","사전 공개 논문 · 심사 중"]}],"conferences":[{"year":"2026, 2024","title":["International Symposium on Therapeutic Ultrasound (ISTU)","국제치료초음파학회 학술대회(ISTU)"]},{"year":"2025, 2023","title":["International Conference on Ultrasound Engineering for Biomedical Applications (IC-UEBA)","의생명 응용 초음파공학 국제학술대회(IC-UEBA)"]},{"year":"2025","title":["Korean Society of Medical and Biological Engineering (KOSOMBE) Spring Conference","대한의용생체공학회 춘계학술대회(KOSOMBE)"]},{"year":"2025","title":["Korean Society of Ultrasound in Medicine (KSUM) Annual Congress","대한초음파의학회 학술대회(KSUM)"]},{"year":"2023","title":["Korean Society of Therapeutic Ultrasound (KSTU) Annual Meeting","대한치료초음파학회 학술대회(KSTU)"]},{"year":"2022","title":["International Congress on Acoustics (ICA)","국제음향학회(ICA)"]},{"year":"2022, 2021","title":["IEEE International Ultrasonics Symposium (IUS)","IEEE 국제초음파학술대회(IUS)"]},{"year":"2022","title":["Asian Control Conference (ASCC)","아시아 제어 학술대회(ASCC)"]},{"year":"2022, 2021","title":["Acoustical Society of Korea (ASK) Spring·Fall Conference","한국음향학회 춘계·추계학술발표대회(ASK)"]},{"year":"2021","title":["Society for Neuroscience (SfN) Annual Meeting","미국 신경과학회 연례학술대회(SfN)"]},{"year":"2021, 2018, 2017","title":["International Society for Magnetic Resonance in Medicine (ISMRM) Annual Meeting","국제의학자기공명학회 연례학술대회(ISMRM)"]},{"year":"2019, 2018","title":["Biomedical Engineering Society (BMES) Annual Meeting","미국 의공학회 연례학술대회(BMES)"]}],"skills":[{"title":["Ultrasound Engineering","초음파 공학"],"body":["Single-element and array transducer design, fabrication and testing, acoustic simulation, impedance and pulse–echo testing, hydrophone mapping. PZFlex, PiezoCAD, Field II, k-Wave.","단일 소자 및 배열 변환자 설계·제작, 음향 시뮬레이션, 임피던스와 펄스 에코 측정, 하이드로폰 빔 측정. PZFlex, PiezoCAD, Field II, k-Wave."]},{"title":["Electronics and Embedded Systems","전자회로 및 임베디드 시스템"],"body":["Multichannel transmitters, rigid and flexible PCBs, FPGA and CPLD design, Bluetooth Low Energy. Altium Designer, Vivado, ISE, Verilog, VHDL.","다채널 초음파 송신기, 경성·연성·경연성 인쇄회로기판, FPGA와 CPLD 설계, 저전력 블루투스. Altium Designer, Vivado, ISE, Verilog, VHDL."]},{"title":["Fabrication and CAD","공정 및 기구 설계"],"body":["Sputtering, plasma cleaning, parylene coating, 3D printing and housing design. SolidWorks, AutoCAD, Fusion 360.","스퍼터링, 플라즈마 세정, 파릴렌 코팅, 3D 프린팅 및 하우징 설계. SolidWorks, AutoCAD, Fusion 360."]},{"title":["Neurophysiology and Imaging","신경생리 및 영상 분석"],"body":["Preclinical ultrasound studies, EEG and biosignal analysis, optical imaging, immunohistochemistry, electrochemical biosensors, CT and MRI registration and segmentation.","전임상 초음파 연구, 뇌파 및 생체신호 분석, 광학 영상, 면역조직화학, 전기화학 바이오센서, CT·MRI 영상 정합과 분할."]},{"title":["Programming and Analysis","프로그래밍 및 데이터 분석"],"body":["MATLAB, Python, C++, Java, Arduino, HTML, CSS, JavaScript, ImageJ, SimpleITK, FreeSurfer, SPM, ITK-SNAP, ASHS, ParaView, SPSS, GraphPad Prism.","MATLAB, Python, C++, Java, Arduino, HTML, CSS, JavaScript, ImageJ, SimpleITK, FreeSurfer, SPM, ITK-SNAP, ASHS, ParaView, SPSS, GraphPad Prism."]},{"title":["Scientific Communication","연구 자료 제작"],"body":["Microsoft Office, Adobe Illustrator, Photoshop, VEGAS Pro, Cubase.","Microsoft Office, Adobe Illustrator, Photoshop, VEGAS Pro, Cubase."]}],"credentials":[{"date":["2026","2026"],"title":["Microsoft Office Specialist Master","마이크로소프트 오피스 스페셜리스트 마스터(MOS Master)"],"sub":["Microsoft · Outlook, Excel Expert, Word Expert, PowerPoint (2025–2026)","마이크로소프트 · Outlook, Excel Expert, Word Expert, PowerPoint (2025–2026)"],"note":["",""],"link":["",""],"url":""},{"date":["2017","2017"],"title":["Basic Life Support (BLS) Instructor","기본소생술(BLS) 강사 자격 취득"],"sub":["American Heart Association · Center for Emergency Medicine, Pittsburgh, PA","미국심장협회(AHA) · 피츠버그 응급의학센터"],"note":["",""],"link":["",""],"url":""}],"languages":[{"title":["TOEIC","TOEIC"],"body":["990 / 990 · Perfect score","990 / 990 · 만점"]},{"title":["TEPS","TEPS"],"body":["534 / 600 · Level 1+ (Native)","534 / 600 · 1+등급"]},{"title":["ACTFL OPIc","ACTFL OPIc"],"body":["AL · Advanced Low (Highest Level)","AL · Advanced Low (최고 등급)"]}],"youth":[{"date":["2012","2012"],"title":["Director’s Award, Student Research Presentations","과제연구 발표대회 과학전시관장상"],"sub":["Seoul Science Park, Institute for Gifted Education (서울특별시과학전시관 영재교육원) · Gold Award, highest distinction","서울특별시과학전시관 영재교육원 · 금상(최우수상)"],"note":["",""],"link":["",""],"url":""},{"date":["2012","2012"],"title":["Science Program for Gifted Students","서울특별시과학전시관 영재교육원 과학영재반 수료"],"sub":["Seoul Science Park, Institute for Gifted Education (서울특별시과학전시관 영재교육원) · Graduating class representative and speaker","서울특별시과학전시관 영재교육원 · 졸업생 대표 및 졸업 연설"],"note":["",""],"link":["",""],"url":""},{"date":["2011","2011"],"title":["Advanced Invention Program, Sejong Science High School (세종과학고등학교)","세종과학고등학교 발명심화과정 수료"],"sub":["Certificate of Completion issued in the name of the Seoul Metropolitan Superintendent of Education (서울특별시교육감 명의 이수증) · One of 40 students selected across Seoul","서울특별시교육감 명의 이수증 · 서울시 40명 선발"],"note":["",""],"link":["",""],"url":""},{"date":["2010","2010"],"title":["Korean National Team Selection, Destination Imagination Global Finals","국제학생창의력올림피아드 대한민국 국가대표 선발"],"sub":["Received a commendation for selection to represent the Republic of Korea.","대한민국 국가대표 선발 표창장 수상 · Destination Imagination"],"note":["",""],"link":["",""],"url":""},{"date":["2010","2010"],"title":["Computer Science and Engineering Camp, Seoul National University (서울대학교 공과대학 미래 컴퓨터 인재 양성 캠프)","서울대학교 공과대학 미래 컴퓨터 인재 양성 캠프 수료"],"sub":["Department Chair’s Award in Computer Science and Engineering (서울대학교 컴퓨터공학부장상) · One of 20 students selected nationwide","서울대학교 컴퓨터공학부장상 · 전국 20명 선발"],"note":["",""],"link":["",""],"url":""},{"date":["2010","2010"],"title":["Informatics Program for Gifted Students","서울특별시강동교육지원청 영재교육원 정보과학 영재교육과정 수료"],"sub":["Institute for Gifted Education, Seoul Gangdong District Office of Education (서울특별시강동교육지원청 영재교육원) · One of 20 students selected","서울특별시강동교육지원청 영재교육원 · 20명 선발"],"note":["",""],"link":["",""],"url":""},{"date":["2010","2010"],"title":["Seoul Superintendent of Education Award (서울특별시교육감상)","서울특별시교육감상"],"sub":["Seoul Creative Projects Competition for Gifted Students","서울특별시 영재교육 창의적 산출물대회"],"note":["",""],"link":["",""],"url":""}],"activities":[{"date":["2019 – Present","2019 – 현재"],"title":["Agnus Dei Band","아뉴스데이밴드"],"sub":["Band Leader (2025–2026), Vocalist and Keyboardist · Daechi-dong Catholic Church, Archdiocese of Seoul","단장(2025–2026) · 보컬 및 키보디스트 · 천주교 서울대교구 대치동성당"],"note":["",""],"link":["",""],"url":""},{"date":["2022 – 2023","2022 – 2023"],"title":["CNIR Graduate Student Council","CNIR 대학원생 학생회"],"sub":["Vice President · Sungkyunkwan University","부회장 · 성균관대학교"],"note":["",""],"link":["",""],"url":""},{"date":["2018 – 2019","2018 – 2019"],"title":["Physician Shadowing","의사 동행 실습"],"sub":["Department of Radiology, Seoul St. Mary’s Hospital, and University of Pittsburgh Medical Center (UPMC)","서울성모병원 영상의학과 및 피츠버그대학교 의료원(UPMC)"],"note":["",""],"link":["",""],"url":""},{"date":["2015 – 2019","2015 – 2019"],"title":["Pittsburgh Student Emergency Medical Services","피츠버그대학교 응급의학구조동아리"],"sub":["Active Member · University of Pittsburgh","활동 부원 · Pittsburgh Student Emergency Medical Services"],"note":["",""],"link":["",""],"url":""},{"date":["2018 – 2019","2018 – 2019"],"title":["University of Pittsburgh Men’s Glee Club","피츠버그대학교 남성 합창단"],"sub":["Tenor","테너 · University of Pittsburgh Men’s Glee Club"],"note":["",""],"link":["",""],"url":""},{"date":["2018 – 2019","2018 – 2019"],"title":["The Pitt Pendulums","피츠버그대학교 혼성 아카펠라 그룹"],"sub":["Tenor · Coed a cappella ensemble, University of Pittsburgh","테너 · The Pitt Pendulums"],"note":["",""],"link":["",""],"url":""},{"date":["2010 – 2019","2010 – 2019"],"title":["Piano Accompanist","피아노 반주자"],"sub":["St. John Cantius Church, Pittsburgh, and Daechi-dong Catholic Church, Seoul","피츠버그 한인성당(St. John Cantius Church) 및 천주교 서울대교구 대치동성당"],"note":["",""],"link":["",""],"url":""}],"photos":{"profile":["Minseok Koo","구민석"],"cell":["Cell Stimulation Transducers","세포 자극용 변환자"],"slice":["Brain Slice Transducer","뇌절편 자극용 변환자"],"implant":["Transparent Implantable Transducer","투명 이식형 변환자"],"robot":["ClearPoint Neuro Robot-Guided Ultrasound System","ClearPoint Neuro 로봇 제어 집속초음파 시스템"],"live":["Agnus Dei Band","아뉴스데이밴드"],"concert":["Agnus Dei Band","아뉴스데이밴드"],"choir":["Pitt Men's Glee Club","Pitt Men's Glee Club"],"glee":["Pitt Men's Glee Club","Pitt Men's Glee Club"],"pendulums":["The Pitt Pendulums","The Pitt Pendulums"],"chorus":["The Pitt Pendulums","The Pitt Pendulums"],"ensemble":["The Pitt Pendulums","The Pitt Pendulums"],"rehearsal":["Catholic Church Piano Accompanist","성당 피아노 반주자"]},"design":"teal","sectionOrder":["education","languages","awards","experience","publications","conferences","skills","credentials","youth","activities"]}</script>
+<script type="application/json" id="cv-data">{"version":8,"profile":{"name":["Minseok Koo","구민석"],"role":["Combined M.S./Ph.D. Candidate in Biomedical Engineering","바이오메디컬공학 석·박사통합과정 수료"],"lab":["Sonocare Lab, Sungkyunkwan University (SKKU)","성균관대학교 소노케어 연구실 (Sonocare Lab)"],"dept":["Department of Intelligent Precision Healthcare Convergence","지능형정밀헬스케어융합전공"],"advisor":["Advisor: Jinhyoung Park, Ph.D.","지도교수: 박진형 교수님"],"bio":["Focused Ultrasound Neuromodulation \u0026 Focus Ultrasound-Mediated Drug Delivery via BBB Opening","집속초음파를 이용한 신경조절 및 혈뇌장벽(BBB) 개방을 통한 약물 전달"],"email":"minseokkoo@g.skku.edu","linkedin":"https://www.linkedin.com/in/minseok-koo-ba7445129/","scholar":"https://scholar.google.com/citations?user=bGdmkn4AAAAJ\u0026hl=ko"},"education":[{"date":["Mar 2020 – Present","2020. 03 – 현재"],"title":["Sungkyunkwan University","성균관대학교"],"sub":["Combined M.S./Ph.D. Program in Biomedical Engineering","지능형정밀헬스케어융합전공 바이오메디컬공학 석·박사통합과정"],"note":["Department of Intelligent Precision Healthcare Convergence · Coursework completed · Expected August 2027","수료 · 2027년 8월 졸업 예정"],"link":["",""],"url":""},{"date":["Sep 2015 – Apr 2019","2015. 09 – 2019. 04"],"title":["University of Pittsburgh","피츠버그대학교 (University of Pittsburgh)"],"sub":["B.S.E. in Bioengineering, Swanson School of Engineering · Graduated in 3.5 years","의공학과(Bioengineering) 공학사 · 3.5년 조기 졸업"],"note":["Bioengineering Ranked #12 (Tied with Columbia, Northwestern, WashU)","의공학 분야 미국 공동 12위 (컬럼비아대, 노스웨스턴대, 세인트루이스 워싱턴대와 동률)"],"link":["U.S. News, 2018 Best Graduate Schools","U.S. News 2018 대학원 평가"],"url":"https://news.engineering.pitt.edu/pitts-bioengineering-and-industrial-engineering-programs-move-up-in-2018-us-news-and-world-report-graduate-school-rankings/"},{"date":["Aug 2013 – May 2015","2013. 08 – 2015. 05"],"title":["Missouri Academy of Science, Mathematics and Computing","미주리 과학 영재학교 (Missouri Academy of Science, Mathematics and Computing)"],"sub":["Associate of Science (A.S.) - NW Missouri State University","이학 준학사 (A.S.) - 노스웨스트미주리주립대학교"],"note":["Two-year early-enterance-to-college program",""],"link":["",""],"url":""}],"selected":[{"date":["2026","2026"],"title":["National Talent Award of Korea (대한민국 인재상)","대한민국 인재상 · 교육부장관상"],"sub":["Minister of Education Award (교육부장관상) · Ministry of Education and Korea Student Aid Foundation","교육부 · 한국장학재단"],"note":["One of South Korea’s most prestigious national honors, recognizing only 60 outstanding young individuals nationwide each year for their exceptional achievements, creativity, and contributions to society.","대한민국 최고 권위의 청년 인재상 중 하나로, 탁월한 성취와 창의성, 사회 발전에 대한 기여를 종합적으로 평가하여 매년 대학생·청년 일반 부문에서 전국 단 60명을 선발하여 수여."],"link":["",""],"url":""},{"date":["2022","2022"],"title":["ASK Young Scientist Grant (젊은 과학자 연구지원금)","국제음향학회 (ICA 2022) 젊은 과학자 연구지원금 (ASK Young Scientist Grant)"],"sub":["24th International Congress on Acoustics (ICA 2022) · Acoustical Society of Korea","제24회 국제음향학회(ICA 2022) · 한국음향학회"],"note":["One of 22 recipients among 982 participants from 44 countries.","44개국 참가자 982명 중 22명 선정"],"link":["",""],"url":""}],"awards":[{"date":["2027","2027"],"title":["Outstanding Reviewer of the Year","올해의 우수 리뷰어상 (Outstanding Reviewer of the Year)"],"sub":["Current Pharmaceutical Analysis · JIF 3.6 · SCIE · Scopus","Current Pharmaceutical Analysis · JIF 3.6 · SCIE · Scopus 등재"],"note":["Selected as recipient · Award to be presented in early 2027","수상 확정 · 2027년 초 시상 예정"],"link":["",""],"url":""},{"date":["2025","2025"],"title":["Outstanding Oral Presentation Award","우수 구두 발표상"],"sub":["Spring Conference of the Korean Society of Medical and Biological Engineering (KOSOMBE)","대한의용생체공학회 춘계학술대회"],"note":["",""],"link":["",""],"url":""},{"date":["2025","2025"],"title":["Outstanding ePoster Award, Silver","우수 포스터 발표상 · 은상"],"sub":["56th Annual Congress of the Korean Society of Ultrasound in Medicine (KSUM)","제56차 대한초음파의학회 학술대회 (KSUM)"],"note":["",""],"link":["",""],"url":""},{"date":["2023","2023"],"title":["Outstanding Poster Award","우수 포스터 발표상"],"sub":["9th Annual Meeting of the Korean Society of Therapeutic Ultrasound (KSTU)","대한치료초음파학회 제9차 학술대회"],"note":["",""],"link":["",""],"url":""},{"date":["2023","2023"],"title":["Selected as Scientist Who Make Korea Shine (Hanbitsa, 한빛사 · 한국을 빛내는 사람들)","한빛사(한국을 빛내는 사람들) 선정"],"sub":["Biological Research Information Center (BRIC)","생물학연구정보센터(BRIC)"],"note":["",""],"link":["",""],"url":""},{"date":["2022","2022"],"title":["Outstanding Oral Presentation Award","우수 구두 발표상"],"sub":["Annual General Meeting and Fall Conference of the Acoustical Society of Korea","한국음향학회 정기총회 및 추계학술발표대회"],"note":["",""],"link":["",""],"url":""},{"date":["2021","2021"],"title":["Excellence Award, SKKU Graduate Student Research Paper Competition (성균관대학교 대학원생 논문대상 우수상)","성균관대학교 대학원생 논문대상 우수상"],"sub":["Sungkyunkwan University · Science and Engineering · KRW 5 million","성균관대학교 · 이공계열 · 상금 500만 원"],"note":["",""],"link":["",""],"url":""},{"date":["2020 – 2023","2020 – 2023"],"title":["BK21 and Undergraduate Research Program Scholarships","BK21 및 학부생 연구 프로그램(URP) 장학금"],"sub":["Sungkyunkwan University","성균관대학교"],"note":["BK21 research scholarships, teaching and research assistantships, a university scholarship, an interdisciplinary fellowship, and a URP award for outstanding mentorship.","BK21 연구장려·TA/RA·연구몰입·육성 교내 장학금, 융합전공 펠로우십 및 URP 지도 우수 장학금"],"link":["",""],"url":""}],"selectedExperience":[{"date":["Mar 2020 – Present","2020. 03 – 현재"],"title":["Sungkyunkwan University","성균관대학교"],"sub":["Graduate Researcher · Sonocare Lab, Jinhyoung Park","대학원 연구원 · 박진형 교수 소노케어 연구실"],"note":["Design, simulate, fabricate, and test ultrasound transducers and systems for neuromodulation and blood–brain barrier opening.\nCompleted Korea’s Technical Research Personnel program as a Research Associate at the Analog/RF Circuits and Systems Research Center and the Institute for Intelligent Precision Healthcare (Dec 2023 – Dec 2026).","신경조절 및 혈뇌장벽 개방용 초음파 변환자와 시스템 설계, 시뮬레이션, 제작 및 성능 평가 수행\n전문연구요원 (2023. 12 – 2026. 12): 아날로그RF회로 및 시스템연구센터, 지능형정밀헬스케어연구소"],"link":["",""],"url":""},{"date":["Jul 2022 – Present","2022. 07 – 현재"],"title":["ClearPoint Neuro, Inc.","ClearPoint Neuro, Inc."],"sub":["Technology Transfer and Joint Research · Focused Ultrasound Systems","기술이전 및 공동 연구 · 집속초음파 시스템"],"note":["Led the development of a focused ultrasound system for brain drug delivery, from prototype design to preclinical validation in large animals.","뇌 약물 전달용 집속초음파 시스템 초기 설계, 변환자 및 구동 시스템 제작, 대동물 전임상 검증 주도"],"link":["Press Release : ClearPoint Neuro and SKKU Enter a 10-Year Focused Ultrasound Development Partnership","보도자료 · 클리어포인트 뉴로와 성균관대학교, 10년간 집속초음파 기술개발 협력"],"url":"https://ir.clearpointneuro.com/news-events/press-releases/detail/1153/clearpoint-neuro-enters-into-10-year-focused-ultrasound"},{"date":["May 2025 – Present","2025. 05 – 현재"],"title":["Institute for Basic Science (IBS)","기초과학연구원(IBS) 대전 본원"],"sub":["Student Researcher · Cognitive Glioscience Group, Center for Memory and Glioscience","연수 학생 · 기억 및 교세포 연구단 인지 및 교세포과학 연구그룹"],"note":["Investigate how focused ultrasound affects neurons and astrocytes, under the supervision of Joo Min Park and C. Justin Lee.","박주민 교수·이창준 단장과 집속초음파의 신경세포 및 별아교세포 활동 조절 기전 공동 연구"],"link":["",""],"url":""},{"date":["Mar – Sep 2023","2023. 03 – 2023. 09"],"title":["University of Southern California","University of Southern California"],"sub":["Visiting Research Scholar (J-1) · Qifa Zhou Research Group","방문 연구원(J-1) · Qifa Zhou 교수 연구팀"],"note":["Conducted six months of collaborative research through a biomedical training program supported by the Korean Ministry of Health and Welfare and SKKU.","보건복지부·성균관대학교 바이오메디컬 글로벌 인재양성사업 선발 및 6개월간 공동 연구 수행"],"link":["",""],"url":""},{"date":["Mar – Sep 2017","2017. 03 – 2017. 09"],"title":["Siemens Healthineers","지멘스 헬시니어스 (Siemens Healthineers)"],"sub":["Software Engineering Intern · Ultrasound Division","초음파사업부 소프트웨어팀 (HC US SUSKO PLM Applications) 인턴"],"note":["Supported software development and tested system integration, clinical workflows, and release builds for the ACUSON Juniper ultrasound system.","ACUSON Juniper 초음파 시스템 소프트웨어 개발 지원 및 기능·검사 흐름·시스템 통합·빌드 승인 시험 수행"],"link":["",""],"url":""}],"experience":[{"date":["Mar 2016 – Apr 2019","2016. 03 – 2019. 04"],"title":["University of Pittsburgh","피츠버그대학교 (University of Pittsburgh)"],"sub":["Undergraduate Researcher · Radiofrequency Research Facility","학부 연구생 · 고주파(RF) 연구시설"],"note":["Worked with Dr. Tamer S. Ibrahim on multichannel RF head coils for 7 T MRI, assisted with scanning, and developed image processing workflows.","Tamer S. Ibrahim 교수 지도 아래 7 T MRI용 다채널 RF 헤드 코일 제작, 영상 획득 지원 및 영상 처리 연구 수행"],"link":["",""],"url":""},{"date":["Jan – Apr 2019","2019. 01 – 2019. 04"],"title":["University of Pittsburgh","피츠버그대학교 (University of Pittsburgh)"],"sub":["Undergraduate Researcher · Medical Diagnostics and Cardiovascular Engineering (MeDCaVE) Lab","학부 연구생 · 의료진단 및 심혈관공학 연구실(MeDCaVE)"],"note":["Worked with Dr. Prahlad G. Menon to model stroke risk using the shape and size of the left atrial appendage on chest CT scans.","Prahlad G. Menon 교수 지도 아래 흉부 CT의 좌심방이 형태·크기 분석을 바탕으로 뇌졸중 위험 예측 모델 개발"],"link":["",""],"url":""},{"date":["Jan – Apr 2016","2016. 01 – 2016. 04"],"title":["University of Pittsburgh","피츠버그대학교 (University of Pittsburgh)"],"sub":["Undergraduate Researcher · Department of Mechanical Engineering","학부 연구생 · 기계공학과"],"note":["Designed a lightweight rail system for nondestructive inspection of steel slabs with an electromagnetic acoustic transducer under Dr. Calixto I. Garcia.","Calixto I. Garcia 교수 지도 아래 전자기음향변환기를 이용한 강철 슬래브 내부 비파괴 검사용 경량 레일 설계"],"link":["",""],"url":""},{"date":["Jun – Jul 2015","2015. 06 – 2015. 07"],"title":["Seoul St. Mary’s Hospital","가톨릭대학교 서울성모병원"],"sub":["Doctor Shadowing · Department of Radiology","의사 동행 실습 인턴 · 영상의학과"],"note":["Shadowed neuroradiologists and thoracic radiologists and observed neurointerventional procedures.","신경두경부·흉부 영상의학 분야 의사 동행 실습 및 뇌혈관 중재술 참관"],"link":["",""],"url":""},{"date":["Jun – Jul 2015","2015. 06 – 2015. 07"],"title":["Hankuk Academy of Foreign Studies (HAFS)","용인한국외국어대학교부설고등학교(HAFS)"],"sub":["English and Mathematics Instructor and Mentor · HAFS Global Camp","영어·수학 강사 및 멘토 · HAFS 글로벌 캠프"],"note":["Taught English and mathematics and mentored a class throughout the month-long program.","1개월간 영어·수학 강의 및 담당 학급 학생 멘토링 수행"],"link":["",""],"url":""}],"representative":[{"title":["Bidirectional Neuronal Control of Epileptiform Activity by Repetitive Transcranial Focused Ultrasound Stimulations","반복적 경두개 집속초음파 자극을 통한 뇌전증성 신경활동의 양방향 조절"],"author":"Taewon Choi†, Minseok Koo†, Jaesoon Joo, Taekyung Kim, Young-Min Shon, and Jinhyoung Park.","journal":"Advanced Science","year":"2024","doi":"10.1002/advs.202302404","jif":"14.3","top":"8","q":"Q1"}],"papers":[{"title":["Ultrasonic repression of TRPA1-dependent astrocyte reactivity confers neuroprotection in models of Lewy body dementia","루이소체 치매 모델에서 초음파에 의한 TRPA1 의존성 별아교세포 반응 억제와 신경 보호 효과"],"author":"Ji Hun Kim†, Keunhyung Lee†, Minseok Koo, et al.","journal":"Translational Neurodegeneration","year":"2026","doi":"10.1186/s40035-026-00544-6","jif":"19.1","top":"1.7","q":"Q1"},{"title":["Harnessing theta-gamma coupled brainwaves using ultrasound for spinal astrocyte revitalization and sustained neuropathic pain relief in mice","초음파로 유도한 세타–감마 결합 뇌파를 통한 척수 별아교세포 기능 회복과 생쥐의 신경병증성 통증 완화"],"author":"Tien Thuy Phan†, Sangyep Shin†, Ho Jeong Kim, …, Minseok Koo, et al.","journal":"Nature Communications","year":"2026","doi":"10.1038/s41467-025-66980-6","jif":"18.1","top":"5.4","q":"Q1"},{"title":["Blood–brain barrier opening with Golay-coded ultrasound to improve therapeutic consistency in glioblastoma models","골레이 부호화 초음파를 이용한 혈뇌장벽 개방과 교모세포종 모델에서의 치료 일관성 향상"],"author":"Seoyun Chang†, Taekyu Jang†, Hyochul Lee†, Minseok Koo, et al.","journal":"Drug Delivery","year":"2025","doi":"10.1080/10717544.2025.2592940","jif":"8.0","top":"6.6","q":"Q1"},{"title":["Therapeutic Quadrisected Annular Array for Improving Magnetic Resonance Compatibility","자기공명영상 호환성을 높이기 위한 치료용 사분할 환형 어레이"],"author":"Seoyun Chang†, Hyunkyung Na†, Minseok Koo, et al.","journal":"IEEE Transactions on Biomedical Engineering","year":"2022","doi":"10.1109/TBME.2021.3090986","jif":"4.8","top":"38","q":"Q2"},{"title":["Analysis of hippocampal subfields in sickle cell disease using ultrahigh field MRI","초고자장 MRI를 이용한 겸상적혈구병 환자의 해마 세부 영역 분석"],"author":"Tales Santini, Minseok Koo, Nadim Farhat, et al.","journal":"NeuroImage: Clinical","year":"2021","doi":"10.1016/j.nicl.2021.102655","jif":"4.9","top":"30","q":"Q2"},{"title":["In-vivo and numerical analysis of the eigenmodes produced by a multi-level Tic-Tac-Toe head transmit array for 7 Tesla MRI","7 T MRI용 다층 Tic-Tac-Toe 송신 헤드 코일의 고유 모드에 관한 생체 내 실험 및 수치 해석"],"author":"Tales Santini, Yujuan Zhao, Sossena Wood, …, Minseok Koo, et al.","journal":"PLOS ONE","year":"2018","doi":"10.1371/journal.pone.0206127","jif":"2.8","top":"19.42","q":"Q1"}],"preprints":[{"title":["Selective ultrasonic suppression of pathological brain hyperactivity via an endogenous CAV3–NCX1 axis","내인성 CAV3–NCX1 경로를 매개로 한 초음파의 병적 뇌 과활성 선택적 억제"],"author":"Keunhyung Lee†, Jung Moo Lee†, Ho-Jeong Kim†, Minseok Koo†, et al.","journal":"bioRxiv","year":"2026","doi":"10.64898/2026.11.11.765847","status":["Preprint · Under review","사전 공개 논문 · 심사 중"]}],"conferences":[{"year":"2026, 2024","title":["International Symposium on Therapeutic Ultrasound (ISTU)","국제치료초음파학회 학술대회(ISTU)"]},{"year":"2025, 2023","title":["International Conference on Ultrasound Engineering for Biomedical Applications (IC-UEBA)","의생명 응용 초음파공학 국제학술대회(IC-UEBA)"]},{"year":"2025","title":["Korean Society of Medical and Biological Engineering (KOSOMBE) Spring Conference","대한의용생체공학회 춘계학술대회(KOSOMBE)"]},{"year":"2025","title":["Korean Society of Ultrasound in Medicine (KSUM) Annual Congress","대한초음파의학회 학술대회(KSUM)"]},{"year":"2023","title":["Korean Society of Therapeutic Ultrasound (KSTU) Annual Meeting","대한치료초음파학회 학술대회(KSTU)"]},{"year":"2022","title":["International Congress on Acoustics (ICA)","국제음향학회(ICA)"]},{"year":"2022, 2021","title":["IEEE International Ultrasonics Symposium (IUS)","IEEE 국제초음파학술대회(IUS)"]},{"year":"2022","title":["Asian Control Conference (ASCC)","아시아 제어 학술대회(ASCC)"]},{"year":"2022, 2021","title":["Acoustical Society of Korea (ASK) Spring·Fall Conference","한국음향학회 춘계·추계학술발표대회(ASK)"]},{"year":"2021","title":["Society for Neuroscience (SfN) Annual Meeting","미국 신경과학회 연례학술대회(SfN)"]},{"year":"2021, 2018, 2017","title":["International Society for Magnetic Resonance in Medicine (ISMRM) Annual Meeting","국제의학자기공명학회 연례학술대회(ISMRM)"]},{"year":"2019, 2018","title":["Biomedical Engineering Society (BMES) Annual Meeting","미국 의공학회 연례학술대회(BMES)"]}],"skills":[{"title":["Ultrasound Engineering","초음파 공학"],"body":["Single-element and array transducer design, fabrication and testing, acoustic simulation, impedance and pulse–echo testing, hydrophone mapping. PZFlex, PiezoCAD, Field II, k-Wave.","단일 소자 및 배열 변환자 설계·제작, 음향 시뮬레이션, 임피던스와 펄스 에코 측정, 하이드로폰 빔 측정. PZFlex, PiezoCAD, Field II, k-Wave."]},{"title":["Electronics and Embedded Systems","전자회로 및 임베디드 시스템"],"body":["Multichannel transmitters, rigid and flexible PCBs, FPGA and CPLD design, Bluetooth Low Energy. Altium Designer, Vivado, ISE, Verilog, VHDL.","다채널 초음파 송신기, 경성·연성·경연성 인쇄회로기판, FPGA와 CPLD 설계, 저전력 블루투스. Altium Designer, Vivado, ISE, Verilog, VHDL."]},{"title":["Fabrication and CAD","공정 및 기구 설계"],"body":["Sputtering, plasma cleaning, parylene coating, 3D printing and housing design. SolidWorks, AutoCAD, Fusion 360.","스퍼터링, 플라즈마 세정, 파릴렌 코팅, 3D 프린팅 및 하우징 설계. SolidWorks, AutoCAD, Fusion 360."]},{"title":["Neurophysiology and Imaging","신경생리 및 영상 분석"],"body":["Preclinical ultrasound studies, EEG and biosignal analysis, optical imaging, immunohistochemistry, electrochemical biosensors, CT and MRI registration and segmentation.","전임상 초음파 연구, 뇌파 및 생체신호 분석, 광학 영상, 면역조직화학, 전기화학 바이오센서, CT·MRI 영상 정합과 분할."]},{"title":["Programming and Analysis","프로그래밍 및 데이터 분석"],"body":["MATLAB, Python, C++, Java, Arduino, HTML, CSS, JavaScript, ImageJ, SimpleITK, FreeSurfer, SPM, ITK-SNAP, ASHS, ParaView, SPSS, GraphPad Prism.","MATLAB, Python, C++, Java, Arduino, HTML, CSS, JavaScript, ImageJ, SimpleITK, FreeSurfer, SPM, ITK-SNAP, ASHS, ParaView, SPSS, GraphPad Prism."]},{"title":["Scientific Communication","연구 자료 제작"],"body":["Microsoft Office, Adobe Illustrator, Photoshop, VEGAS Pro, Cubase.","Microsoft Office, Adobe Illustrator, Photoshop, VEGAS Pro, Cubase."]}],"credentials":[{"date":["2026","2026"],"title":["Microsoft Office Specialist Master","마이크로소프트 오피스 스페셜리스트 마스터(MOS Master)"],"sub":["Microsoft · Outlook, Excel Expert, Word Expert, PowerPoint (2025–2026)","마이크로소프트 · Outlook, Excel Expert, Word Expert, PowerPoint (2025–2026)"],"note":["",""],"link":["",""],"url":""},{"date":["2017","2017"],"title":["Basic Life Support (BLS) Instructor","기본소생술(BLS) 강사 자격 취득"],"sub":["American Heart Association · Center for Emergency Medicine, Pittsburgh, PA","미국심장협회(AHA) · 피츠버그 응급의학센터"],"note":["",""],"link":["",""],"url":""}],"languages":[{"title":["TOEIC","TOEIC"],"body":["990 / 990 · Perfect score","990 / 990 · 만점"]},{"title":["TEPS","TEPS"],"body":["534 / 600 · Level 1+ (Native)","534 / 600 · 1+등급"]},{"title":["ACTFL OPIc","ACTFL OPIc"],"body":["AL · Advanced Low (Highest Level)","AL · Advanced Low (최고 등급)"]}],"youth":[{"date":["2012","2012"],"title":["Director’s Award, Student Research Presentations","과제연구 발표대회 과학전시관장상"],"sub":["Seoul Science Park, Institute for Gifted Education (서울특별시과학전시관 영재교육원) · Gold Award, highest distinction","서울특별시과학전시관 영재교육원 · 금상(최우수상)"],"note":["",""],"link":["",""],"url":""},{"date":["2012","2012"],"title":["Science Program for Gifted Students","서울특별시과학전시관 영재교육원 과학영재반 수료"],"sub":["Seoul Science Park, Institute for Gifted Education (서울특별시과학전시관 영재교육원) · Graduating class representative and speaker","서울특별시과학전시관 영재교육원 · 졸업생 대표 및 졸업 연설"],"note":["",""],"link":["",""],"url":""},{"date":["2011","2011"],"title":["Advanced Invention Program, Sejong Science High School (세종과학고등학교)","세종과학고등학교 발명심화과정 수료"],"sub":["Certificate of Completion issued in the name of the Seoul Metropolitan Superintendent of Education (서울특별시교육감 명의 이수증) · One of 40 students selected across Seoul","서울특별시교육감 명의 이수증 · 서울시 40명 선발"],"note":["",""],"link":["",""],"url":""},{"date":["2010","2010"],"title":["Korean National Team Selection, Destination Imagination Global Finals","국제학생창의력올림피아드 대한민국 국가대표 선발"],"sub":["Received a commendation for selection to represent the Republic of Korea.","대한민국 국가대표 선발 표창장 수상 · Destination Imagination"],"note":["",""],"link":["",""],"url":""},{"date":["2010","2010"],"title":["Computer Science and Engineering Camp, Seoul National University (서울대학교 공과대학 미래 컴퓨터 인재 양성 캠프)","서울대학교 공과대학 미래 컴퓨터 인재 양성 캠프 수료"],"sub":["Department Chair’s Award in Computer Science and Engineering (서울대학교 컴퓨터공학부장상) · One of 20 students selected nationwide","서울대학교 컴퓨터공학부장상 · 전국 20명 선발"],"note":["",""],"link":["",""],"url":""},{"date":["2010","2010"],"title":["Informatics Program for Gifted Students","서울특별시강동교육지원청 영재교육원 정보과학 영재교육과정 수료"],"sub":["Institute for Gifted Education, Seoul Gangdong District Office of Education (서울특별시강동교육지원청 영재교육원) · One of 20 students selected","서울특별시강동교육지원청 영재교육원 · 20명 선발"],"note":["",""],"link":["",""],"url":""},{"date":["2010","2010"],"title":["Seoul Superintendent of Education Award (서울특별시교육감상)","서울특별시교육감상"],"sub":["Seoul Creative Projects Competition for Gifted Students","서울특별시 영재교육 창의적 산출물대회"],"note":["",""],"link":["",""],"url":""}],"activities":[{"date":["2019 – Present","2019 – 현재"],"title":["Agnus Dei Band","아뉴스데이밴드"],"sub":["Band Leader (2025–2026), Vocalist and Keyboardist · Daechi-dong Catholic Church, Archdiocese of Seoul","단장(2025–2026) · 보컬 및 키보디스트 · 천주교 서울대교구 대치동성당"],"note":["",""],"link":["",""],"url":""},{"date":["2022 – 2023","2022 – 2023"],"title":["CNIR Graduate Student Council","CNIR 대학원생 학생회"],"sub":["Vice President · Sungkyunkwan University","부회장 · 성균관대학교"],"note":["",""],"link":["",""],"url":""},{"date":["2018 – 2019","2018 – 2019"],"title":["Physician Shadowing","의사 동행 실습"],"sub":["Department of Radiology, Seoul St. Mary’s Hospital, and University of Pittsburgh Medical Center (UPMC)","서울성모병원 영상의학과 및 피츠버그대학교 의료원(UPMC)"],"note":["",""],"link":["",""],"url":""},{"date":["2015 – 2019","2015 – 2019"],"title":["Pittsburgh Student Emergency Medical Services","피츠버그대학교 응급의학구조동아리"],"sub":["Active Member · University of Pittsburgh","활동 부원 · Pittsburgh Student Emergency Medical Services"],"note":["",""],"link":["",""],"url":""},{"date":["2018 – 2019","2018 – 2019"],"title":["University of Pittsburgh Men’s Glee Club","피츠버그대학교 남성 합창단"],"sub":["Tenor","테너 · University of Pittsburgh Men’s Glee Club"],"note":["",""],"link":["",""],"url":""},{"date":["2018 – 2019","2018 – 2019"],"title":["The Pitt Pendulums","피츠버그대학교 혼성 아카펠라 그룹"],"sub":["Tenor · Coed a cappella ensemble, University of Pittsburgh","테너 · The Pitt Pendulums"],"note":["",""],"link":["",""],"url":""},{"date":["2010 – 2019","2010 – 2019"],"title":["Piano Accompanist","피아노 반주자"],"sub":["St. John Cantius Church, Pittsburgh, and Daechi-dong Catholic Church, Seoul","피츠버그 한인성당(St. John Cantius Church) 및 천주교 서울대교구 대치동성당"],"note":["",""],"link":["",""],"url":""}],"photos":{"profile":["Minseok Koo","구민석"],"cell":["Cell Stimulation Transducers","세포 자극용 변환자"],"slice":["Brain Slice Transducer","뇌절편 자극용 변환자"],"implant":["Transparent Implantable Transducer","투명 이식형 변환자"],"robot":["ClearPoint Neuro Robot-Guided Ultrasound System","ClearPoint Neuro 로봇 제어 집속초음파 시스템"],"live":["Agnus Dei Band","아뉴스데이밴드"],"concert":["Agnus Dei Band","아뉴스데이밴드"],"choir":["Pitt Men's Glee Club","Pitt Men's Glee Club"],"glee":["Pitt Men's Glee Club","Pitt Men's Glee Club"],"pendulums":["The Pitt Pendulums","The Pitt Pendulums"],"chorus":["The Pitt Pendulums","The Pitt Pendulums"],"ensemble":["The Pitt Pendulums","The Pitt Pendulums"],"rehearsal":["Catholic Church Piano Accompanist","성당 피아노 반주자"]},"design":"teal","sectionOrder":["education","languages","awards","experience","publications","conferences","skills","credentials","youth","activities"],"measurementId":"G-V0QRLZWPNQ"}</script>
 <script>
+if(!document.documentElement.hasAttribute("data-stats")){
 (()=>{
  'use strict';
  const root=document.documentElement;
@@ -456,7 +508,7 @@ html[data-design=teal] .date{grid-column:1;grid-row:1;justify-self:start;white-s
   const scholar=all('a[href*="scholar.google."]');
   for(const link of scholar){let url=new URL(link.href);url.searchParams.set('hl',lang);link.href=url.href}
   if(!manual)return;
-  if(location.protocol!=='about:'){
+  if(location.protocol!=='about:'&&!window.__cvPageMeasured){
    try{
     const u=new URL(location.href); u.searchParams.set('lang',lang);
     history.replaceState(null,'',u.href);
@@ -499,6 +551,797 @@ html[data-design=teal] .date{grid-column:1;grid-row:1;justify-self:start;white-s
   const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));
  },{passive:true});
+})();
+}
+</script>
+<script id="dashboard-app">
+(()=>{
+"use strict";
+if(!document.documentElement.hasAttribute("data-stats"))return;
+const router="(()=\u003e{\n 'use strict';\n const local=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);\n const panel=()=\u003e/^\\/viewanalytics(?:\\/(?:index\\.html)?)?$/.test(location.pathname)||location.hash==='#viewanalytics'||\n  (local\u0026\u0026location.hash!=='#cv'\u0026\u0026location.hash!=='#top'\u0026\u0026location.pathname!=='/cv/');\n const initial=panel();\n if(initial){\n  document.documentElement.setAttribute('data-stats','');\n  document.documentElement.hidden=true;\n  const robots=document.createElement('meta');robots.name='robots';robots.content='noindex,nofollow,noarchive,nosnippet';document.head.append(robots);\n }\n window.addEventListener('hashchange',()=\u003e{if(panel()!==initial)location.reload()});\n})();";
+const language="(()=\u003e{\n 'use strict';\n const root=document.documentElement;\n const all=q=\u003eArray.from(document.querySelectorAll(q)),el=q=\u003edocument.querySelector(q);\n const langButtons=all('.switch input');\n // A bare link always opens in Korean, including after a prior English visit.\n const getLang=()=\u003enew URLSearchParams(location.search).get('lang')?.toLowerCase()==='en'?'en':'ko';\n const margin=()=\u003eel('.masthead').getBoundingClientRect().bottom+12;\n function selectLanguage(lang,manual=false){\n  const pos=margin(),atBottom=scrollY\u003e0 \u0026\u0026 (document.documentElement.scrollHeight-innerHeight-scrollY \u003c 8);\n  const anchor=manual\u0026\u0026scrollY\u003epos?all('main ul.entries\u003eli,.photos,main h2,main h3,main dl\u003ediv,#about').find(x=\u003ex.getBoundingClientRect().bottom\u003epos):null;\n  const y=anchor?.getBoundingClientRect().top;\n  root.lang=lang;\n  langButtons.forEach(el=\u003eel.checked=el.value===lang);\n  document.title=el('h1').innerText.trim()+' | Curriculum Vitae (CV)';\n  all('[data-photo]').forEach(i=\u003ei.alt=i.dataset[lang]);\n  const scholar=all('a[href*=\"scholar.google.\"]');\n  for(const link of scholar){let url=new URL(link.href);url.searchParams.set('hl',lang);link.href=url.href}\n  if(!manual)return;\n  if(location.protocol!=='about:'\u0026\u0026!window.__cvPageMeasured){\n   try{\n    const u=new URL(location.href); u.searchParams.set('lang',lang);\n    history.replaceState(null,'',u.href);\n   }catch{}\n  }\n  if(atBottom)window.scrollTo(0,document.documentElement.scrollHeight);\n  else if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-y+pos-margin());\n }\n langButtons.forEach(i=\u003ei.addEventListener('change',()=\u003eselectLanguage(i.value,true)));\n selectLanguage(getLang());\n const dlg=el('dialog');\n if(!dlg||!dlg.showModal)return;\n const big=el('.large'),count=el('.count'),descr=el('.description');\n let slides=[],i=0;\n function go(n){\n  if(!slides.length)return;\n  i=(n+slides.length)%slides.length;\n  const photo=slides[i];\n  big.src=photo.src;big.alt=photo.alt;\n  descr.textContent=photo.alt;\n  count.textContent=(i+1)+' / '+slides.length;\n  for(const button of all('.controls button'))button.hidden=slides.length===1;\n }\n all('.zoom').forEach(b=\u003eb.addEventListener('click',()=\u003e{\n  slides=Array.from(b.closest('.photos').querySelectorAll('img'));\n  go(slides.indexOf(b.querySelector('img')));\n  dlg.showModal();\n }));\n el('[data-do=\"prev\"]').onclick=()=\u003ego(i-1);\n el('[data-do=\"next\"]').onclick=()=\u003ego(i+1);\n el('[data-do=\"close\"]').onclick=()=\u003edlg.close();\n dlg.addEventListener('click',e=\u003e{if(e.target===dlg)dlg.close()});\n dlg.addEventListener('close',()=\u003e{big.removeAttribute('src');big.alt=''});\n dlg.addEventListener('keydown',e=\u003e{\n  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(i+(e.key==='ArrowLeft'?-1:1))}\n });\n let x,y;\n big.addEventListener('touchstart',e=\u003e{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});\n big.addEventListener('touchend',e=\u003e{\n  const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;\n  if(Math.abs(dx)\u003e45\u0026\u0026Math.abs(dx)\u003eMath.abs(dy))go(i+(dx\u003c0?1:-1));\n },{passive:true});\n})();";
+const panel="\u003cheader class=\"top\"\u003e\u003cdiv class=\"wrap topbar\"\u003e\n \u003cdiv class=\"brand\"\u003e\u003csvg viewBox=\"0 0 32 32\" aria-hidden=\"true\" class=\"mark\"\u003e\u003cpath d=\"M5 25V16M15 25V10M25 25V5\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\"/\u003e\u003cpath d=\"M5 25V16\" stroke=\"#60b6a7\" stroke-width=\"6\" stroke-linecap=\"round\"/\u003e\u003c/svg\u003eCV Analytics\u003c/div\u003e\n \u003ca id=\"cvLink\" class=\"site\" href=\"/\" title=\"CV 홈페이지로 이동\"\u003e\u003cspan class=\"wide\"\u003eminseokstevekoo.github.io\u003c/span\u003e\u003cspan class=\"compact\"\u003eCV 보기\u003c/span\u003e\u003ci data-i=\"launch\"\u003e\u003c/i\u003e\u003c/a\u003e\n \u003cdiv class=\"topActions\"\u003e\n  \u003cbutton type=\"button\" data-action=\"merge\" class=\"flat\" hidden title=\"새 CV 파일을 대시보드와 합치기\"\u003e\u003ci data-i=\"upload\"\u003e\u003c/i\u003e\u003cspan\u003eCV 업데이트\u003c/span\u003e\u003c/button\u003e\n  \u003cbutton type=\"button\" data-action=\"setup\" class=\"soft\" id=\"openConfig\"\u003e\u003ci data-i=\"settings\"\u003e\u003c/i\u003e\u003cspan\u003e연결 설정\u003c/span\u003e\u003c/button\u003e\n  \u003cbutton type=\"button\" data-action=\"lock\" id=\"lock\" hidden\u003e\u003ci data-i=\"lock\"\u003e\u003c/i\u003e잠금\u003c/button\u003e\n  \u003cbutton type=\"button\" data-action=\"exit\" id=\"exit\" hidden\u003e예시 닫기\u003c/button\u003e\n \u003c/div\u003e\n\u003c/div\u003e\u003c/header\u003e\n\u003cmain class=\"wrap\"\u003e\n \u003csection id=\"gate\" hidden\u003e\n  \u003cdiv class=\"gateCard\"\u003e\n   \u003cdiv class=\"locktile\"\u003e\u003ci data-i=\"lock\"\u003e\u003c/i\u003e\u003c/div\u003e\n   \u003ch1\u003e비공개 방문 통계\u003c/h1\u003e\n   \u003cp id=\"gateNote\"\u003eCV 사이트의 통계를 보려면 먼저 이 브라우저에서 Google Analytics 연결을 설정하세요.\u003c/p\u003e\n   \u003cdiv class=\"error\" id=\"loginError\" role=\"alert\" hidden\u003e\u003c/div\u003e\n   \u003cbutton class=\"primary\" id=\"loginButton\"\u003e\u003ci data-i=\"link\"\u003e\u003c/i\u003e\u003cspan\u003eGoogle Analytics 연결 설정\u003c/span\u003e\u003c/button\u003e\n   \u003cbutton id=\"demoButton\" class=\"plain\" data-action=\"demo\"\u003e\u003ci data-i=\"chart\"\u003e\u003c/i\u003e예시 데이터로 둘러보기\u003c/button\u003e\n   \u003cdiv class=\"security\"\u003e\u003ci data-i=\"shield\"\u003e\u003c/i\u003eGoogle 계정의 읽기 권한으로만 조회합니다.\u003c/div\u003e\n  \u003c/div\u003e\n \u003c/section\u003e\n \u003csection id=\"app\" hidden\u003e\n  \u003cdiv class=\"head\"\u003e\n   \u003cdiv\u003e\u003cdiv class=\"headTitle\"\u003e\u003ch1\u003e방문 통계\u003c/h1\u003e\u003cspan id=\"demoTag\" class=\"sample\"\u003e예시 데이터\u003c/span\u003e\u003cspan class=\"smallLock\" id=\"secureTag\" hidden\u003e\u003ci data-i=\"lock\"\u003e\u003c/i\u003e비공개\u003c/span\u003e\u003c/div\u003e\n   \u003cdiv class=\"dates\" id=\"dates\"\u003e\u003c/div\u003e\u003c/div\u003e\n   \u003cdiv class=\"actions\"\u003e\u003cdiv class=\"period\" role=\"group\" aria-label=\"조회 기간\"\u003e\n    \u003cbutton data-days=\"7\"\u003e7일\u003c/button\u003e\u003cbutton data-days=\"30\" aria-pressed=\"true\"\u003e30일\u003c/button\u003e\u003cbutton data-days=\"90\"\u003e90일\u003c/button\u003e\n   \u003c/div\u003e\u003cbutton class=\"square\" id=\"reload\" title=\"통계 새로고침\" aria-label=\"통계 새로고침\"\u003e\u003ci data-i=\"refresh\"\u003e\u003c/i\u003e\u003c/button\u003e\u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv id=\"error\" class=\"error\" role=\"alert\" hidden\u003e\u003c/div\u003e\n  \u003cdiv id=\"loading\" role=\"status\"\u003e\u003cspan class=\"spinner\"\u003e\u003c/span\u003e방문 통계를 불러오는 중\u003c/div\u003e\n  \u003cdiv id=\"visual\" hidden\u003e\n   \u003cdiv class=\"stats\" role=\"group\" aria-label=\"추이 그래프 지표 선택\" id=\"stats\"\u003e\u003c/div\u003e\n   \u003cdiv class=\"row1\"\u003e\n    \u003carticle class=\"box trend\"\u003e\n     \u003cdiv class=\"between\"\u003e\u003ch2 id=\"trendTitle\"\u003e방문자 수 추이\u003c/h2\u003e\n      \u003cdiv class=\"legend\"\u003e\u003cspan\u003e선택 기간\u003c/span\u003e\u003cspan\u003e직전 기간\u003c/span\u003e\u003c/div\u003e\n     \u003c/div\u003e\n     \u003cdiv class=\"plot\" id=\"plot\" tabindex=\"0\" role=\"group\" aria-label=\"일자별 추이. 좌우 화살표로 날짜 탐색\"\u003e\n      \u003csvg role=\"img\" id=\"plotSvg\"\u003e\u003c/svg\u003e\n      \u003cdiv id=\"hair\" hidden\u003e\u003cb\u003e\u003c/b\u003e\u003c/div\u003e\u003cdiv id=\"tip\" role=\"status\" hidden\u003e\u003c/div\u003e\n     \u003c/div\u003e\n     \u003cp class=\"plotNote\" id=\"plotNote\"\u003e\u003c/p\u003e\n    \u003c/article\u003e\n    \u003carticle class=\"box referrers\"\u003e\n     \u003cdiv class=\"between\"\u003e\u003ch2\u003e유입 경로\u003c/h2\u003e\u003cbutton class=\"plain see\" data-action=\"sources\"\u003e더 보기\u003ci data-i=\"chevron\"\u003e\u003c/i\u003e\u003c/button\u003e\u003c/div\u003e\n     \u003cdiv class=\"minihead\"\u003e\u003cspan\u003e소스 / 매체\u003c/span\u003e\u003cspan\u003e방문 횟수\u003c/span\u003e\u003c/div\u003e\n     \u003cdiv id=\"channels\"\u003e\u003c/div\u003e\n    \u003c/article\u003e\n   \u003c/div\u003e\n   \u003cdiv class=\"row2\"\u003e\n    \u003carticle class=\"box realtime\"\u003e\n     \u003cdiv class=\"between\"\u003e\u003ch2\u003e\u003cspan class=\"pulse\"\u003e\u003c/span\u003e실시간 방문자\u003c/h2\u003e\u003cspan class=\"hint\"\u003e최근 30분\u003c/span\u003e\u003c/div\u003e\n     \u003cdiv class=\"realtimeBody\" id=\"nowCard\"\u003e\n      \u003cdiv id=\"nowNumber\"\u003e\u003c/div\u003e\u003cdiv class=\"hint\" id=\"nowHint\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"histogram\" id=\"histogram\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"between scale\"\u003e\u003cspan\u003e30분 전\u003c/span\u003e\u003cspan\u003e현재\u003c/span\u003e\u003c/div\u003e\n     \u003c/div\u003e\n    \u003c/article\u003e\n    \u003carticle class=\"box nations\"\u003e\n     \u003cdiv class=\"between\"\u003e\u003ch2\u003e접속 국가\u003c/h2\u003e\u003cbutton class=\"plain see\" data-action=\"countries\"\u003e더 보기\u003ci data-i=\"chevron\"\u003e\u003c/i\u003e\u003c/button\u003e\u003c/div\u003e\n     \u003cdiv id=\"countries\"\u003e\u003c/div\u003e\n    \u003c/article\u003e\n    \u003carticle class=\"box devices\"\u003e\n     \u003cdiv class=\"between\"\u003e\u003ch2\u003e기기별 방문\u003c/h2\u003e\u003cspan class=\"hint\"\u003e방문 횟수 기준\u003c/span\u003e\u003c/div\u003e\n     \u003cdiv id=\"devices\"\u003e\u003c/div\u003e\n    \u003c/article\u003e\n   \u003c/div\u003e\n   \u003cfooter\u003e\u003cspan id=\"note\"\u003e\u003c/span\u003e\u003cspan id=\"clock\"\u003e\u003c/span\u003e\u003c/footer\u003e\n  \u003c/div\u003e\n \u003c/section\u003e\n \u003cdiv role=\"status\" class=\"sr\" id=\"notice\"\u003e\u003c/div\u003e\n\u003c/main\u003e\n\u003cdialog id=\"settings\" aria-labelledby=\"settingsTitle\"\u003e\n \u003cdiv class=\"dhead\"\u003e\u003ch2 id=\"settingsTitle\"\u003eGoogle Analytics 연결\u003c/h2\u003e\u003cbutton data-close class=\"square flat\" aria-label=\"닫기\"\u003e\u003ci data-i=\"close\"\u003e\u003c/i\u003e\u003c/button\u003e\u003c/div\u003e\n \u003cdiv class=\"inside\"\u003e\n  \u003cp class=\"callout\" id=\"setupInfo\"\u003e\u003c/p\u003e\n  \u003cform id=\"config\" autocomplete=\"off\" novalidate\u003e\n   \u003clabel for=\"property\"\u003eGA4 속성 ID \u003csmall\u003eProperty ID\u003c/small\u003e\u003c/label\u003e\n   \u003cinput id=\"property\" name=\"property\" type=\"text\" maxlength=\"4096\" spellcheck=\"false\" placeholder=\"숫자 ID 또는 GA4 보고서 주소\" aria-describedby=\"pHint\"\u003e\n   \u003cp class=\"help\" id=\"pHint\"\u003eGA4 관리 → 속성 세부정보에서 확인하세요. 스트림 ID 16646706600과 측정 ID는 사용할 수 없어요.\u003c/p\u003e\n   \u003clabel for=\"client\"\u003e웹 클라이언트 ID \u003csmall\u003eOAuth 2.0\u003c/small\u003e\u003c/label\u003e\n   \u003cinput id=\"client\" name=\"client\" type=\"text\" maxlength=\"256\" spellcheck=\"false\" placeholder=\"…apps.googleusercontent.com\" aria-describedby=\"cHint\"\u003e\n   \u003cp class=\"help\" id=\"cHint\"\u003e본인이 만든 웹 애플리케이션의 공개 ID만 사용하세요. 클라이언트 보안 비밀이나 비밀번호는 입력하지 마세요.\u003c/p\u003e\n   \u003clabel class=\"check\"\u003e\u003cinput id=\"remember\" type=\"checkbox\" checked\u003e이 브라우저에 두 ID 기억하기\u003c/label\u003e\n   \u003cdiv class=\"error\" role=\"alert\" id=\"settingsError\" hidden\u003e\u003c/div\u003e\n  \u003c/form\u003e\n  \u003cdetails id=\"how\"\u003e\u003csummary\u003e처음 연결하는 방법\u003c/summary\u003e\n   \u003col\u003e\n    \u003cli\u003e\u003ca href=\"https://analytics.google.com/analytics/web/\" rel=\"noopener noreferrer\" target=\"_blank\"\u003eGoogle Analytics\u003c/a\u003e에서 CV 속성을 선택하고 \u003cb\u003e관리 → 속성 세부정보\u003c/b\u003e의 숫자 ID를 복사하세요. 보고서를 열고 전체 주소를 복사해도 됩니다.\u003c/li\u003e\n    \u003cli\u003e\u003ca href=\"https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eGoogle Cloud\u003c/a\u003e에서 프로젝트를 만들거나 선택한 뒤 \u003cb\u003eGoogle Analytics Data API\u003c/b\u003e를 사용 설정하세요. 이후에도 같은 프로젝트를 사용하세요.\u003c/li\u003e\n    \u003cli\u003e\u003ca href=\"https://console.cloud.google.com/auth/overview\" rel=\"noopener noreferrer\" target=\"_blank\"\u003eGoogle Auth Platform\u003c/a\u003e에서 앱 이름과 지원 이메일을 설정하세요. 개인 Google 계정이면 대상에 \u003cb\u003e외부(External)\u003c/b\u003e를 선택하고 테스트 사용자에 본인 이메일을 추가하세요. 데이터 액세스에서 읽기 전용 범위를 선택하세요.\u003ccode\u003ehttps://www.googleapis.com/auth/analytics.readonly\u003c/code\u003e\u003c/li\u003e\n    \u003cli\u003e\u003ca href=\"https://console.cloud.google.com/auth/clients\" target=\"_blank\" rel=\"noopener noreferrer\"\u003e클라이언트\u003c/a\u003e에서 \u003cb\u003e웹 애플리케이션\u003c/b\u003e을 만들고 \u003cb\u003e승인된 JavaScript 원본\u003c/b\u003e에 아래 주소를 등록하세요. 경로나 끝 슬래시는 생략하세요.\u003cdiv class=\"copyrow\"\u003e\u003ccode\u003ehttps://minseokstevekoo.github.io\u003c/code\u003e\u003cbutton data-action=\"copyOrigin\" type=\"button\"\u003e복사\u003c/button\u003e\u003c/div\u003e\u003c/li\u003e\n    \u003cli\u003e배포한 대시보드의 연결 설정에 두 ID를 입력하고 적용하세요. \u003cb\u003eGoogle 계정으로 연결\u003c/b\u003e을 누르면 팝업에서 계정을 선택할 수 있어요. 권한을 승인하면 이 페이지에서 통계가 열립니다.\u003c/li\u003e\n   \u003c/ol\u003e\n  \u003c/details\u003e\n  \u003cp class=\"help bottomHelp\"\u003e통계와 액세스 토큰은 열려 있는 탭의 메모리에만 유지됩니다. 화면을 잠그거나 탭을 닫으면 다시 인증해야 합니다.\u003c/p\u003e\n \u003c/div\u003e\n \u003cdiv class=\"dfoot\"\u003e\u003cbutton id=\"clear\" class=\"plain\" type=\"button\"\u003e설정 지우기\u003c/button\u003e\u003cbutton id=\"apply\" form=\"config\" class=\"primary\" type=\"submit\"\u003e설정 적용\u003c/button\u003e\u003cbutton class=\"primary\" id=\"done\" data-close\u003e확인\u003c/button\u003e\u003c/div\u003e\n\u003c/dialog\u003e\n\u003cdialog id=\"list\" aria-labelledby=\"listHead\"\u003e\n \u003cdiv class=\"dhead\"\u003e\u003ch2 id=\"listHead\"\u003e\u003c/h2\u003e\u003cbutton data-close class=\"square flat\" aria-label=\"닫기\"\u003e\u003ci data-i=\"close\"\u003e\u003c/i\u003e\u003c/button\u003e\u003c/div\u003e\n \u003cdiv class=\"inside\"\u003e\u003cp class=\"help\" id=\"listHint\"\u003e\u003c/p\u003e\n \u003ctable\u003e\u003cthead\u003e\u003ctr\u003e\u003cth id=\"colName\"\u003e\u003c/th\u003e\u003cth\u003e방문 횟수\u003c/th\u003e\u003cth\u003e비중\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody id=\"listRows\"\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e\n\u003c/dialog\u003e\n\u003cdialog id=\"merge\" aria-labelledby=\"mergeTitle\"\u003e\n \u003cdiv class=\"dhead\"\u003e\u003ch2 id=\"mergeTitle\"\u003eCV 업데이트\u003c/h2\u003e\u003cbutton data-close class=\"square flat\" aria-label=\"닫기\"\u003e\u003ci data-i=\"close\"\u003e\u003c/i\u003e\u003c/button\u003e\u003c/div\u003e\n \u003cdiv class=\"inside\"\u003e\u003cp\u003ev8 편집기에서 수정한 홈페이지를 선택하면 새 CV와 대시보드를 합쳐 \u003cb\u003eindex.html\u003c/b\u003e 하나로 저장해요. 원래 파일은 그대로 남습니다.\u003c/p\u003e\n  \u003cp class=\"callout\"\u003e최상위 파일 하나만 쓰는 경우 새 파일을 GitHub에 올리세요. 대시보드를 별도 폴더에 두었다면 기존 방식대로 최상위 CV만 교체해도 됩니다.\u003c/p\u003e\n  \u003cinput id=\"newCV\" type=\"file\" accept=\".html,.htm,text/html\" aria-label=\"v8 홈페이지 선택\"\u003e\n  \u003cp class=\"help\" id=\"mergeStatus\" role=\"status\"\u003e\u003c/p\u003e\n \u003c/div\u003e\u003cdiv class=\"dfoot\"\u003e\u003cbutton data-close\u003e닫기\u003c/button\u003e\u003cbutton class=\"primary\" id=\"buildCV\" disabled\u003e\u003ci data-i=\"save\"\u003e\u003c/i\u003e통합 파일 저장\u003c/button\u003e\u003c/div\u003e\n\u003c/dialog\u003e";
+const css=":root{color-scheme:light;--bg:#f5f8f8;--ink:#152f34;--soft:#60757c;--teal:#00686a;--mint:#eaf6f2;--line:#dfe7e7;--muted:#566f74;--radius:16px;font:15px/1.55 -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",\"Noto Sans CJK KR\",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.018em}\n*{box-sizing:border-box}body{margin:0;background:var(--bg);word-break:keep-all}h1,h2,h3,p{margin:0}strong,b{font-weight:680}button,input{font:inherit;color:inherit;letter-spacing:inherit}button,a{touch-action:manipulation}button,summary{cursor:pointer}a{color:var(--teal);text-underline-offset:3px}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1px solid #d9e3e4;border-radius:9px;min-height:38px;padding:8px 14px;white-space:nowrap;font-size:13px;line-height:1.38;font-weight:610}\nbutton:hover:not(:disabled),.site:hover{color:var(--teal);background:#edf5f4}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,.plot:focus-visible{outline:3px solid #31acb2;outline-offset:3px}.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover:not(:disabled){background:#004f53;color:#fff}.soft{color:var(--teal);border-color:#cadddb}.plain,.flat{border-color:transparent;background:transparent;color:var(--soft)}.plain{padding:3px;min-height:auto}.flat{padding:8px 10px}.square{width:39px;height:39px;padding:0;flex-shrink:0}\ni[data-i]{display:inline-flex;flex-shrink:0}i svg{height:17px;width:17px;flex-shrink:0}svg{display:block}.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}.wrap{width:min(1180px,92%);margin:auto}.top{background:white;border-bottom:1px solid var(--line)}.topbar,.brand,.site,.topActions,.head,.actions,.headTitle,.between,.period,.legend,.smallLock,.minihead,.security,.dhead,.dfoot,.copyrow,.statBody,.statName,.change,.scale,.deviceLine,.channel .label,footer{display:flex;align-items:center}.topbar{min-height:74px;gap:22px}.brand{font-size:21px;line-height:1.2;font-weight:720;letter-spacing:-.043em;gap:10px;color:#133d42}.mark{width:30px;height:30px;color:#00696a}.site{color:var(--soft);font-size:14px;text-decoration:none;padding:0 0 0 21px;border-left:1px solid var(--line);gap:6px;letter-spacing:-.008em}.site svg{width:14px;height:14px}.compact{display:none}.topActions{margin-left:auto;gap:9px}\n.head,.between,.minihead,.dhead,.dfoot,.copyrow,.statBody,.deviceLine,footer{justify-content:space-between}.head{margin:31px 0 21px}.headTitle{gap:13px}h1{font-size:30px;font-weight:720;line-height:1.35;letter-spacing:-.047em}h2{font-size:17px;line-height:1.5;font-weight:680;letter-spacing:-.034em}.dates{color:var(--soft);font-size:14px;margin-top:5px;letter-spacing:0}.sample,.smallLock{font-weight:640;font-size:12px;padding:3px 9px;border-radius:7px;background:#fff2d8;color:#875000;border:1px solid #f2dfb9}.smallLock{gap:4px;background:var(--mint);color:var(--teal);border-color:#cde6e0}.smallLock svg{width:13px;height:13px}.actions{gap:10px}.period{border-radius:10px;padding:3px;gap:2px;border:1px solid #d7e3e3;background:#fff}.period button{min-height:31px;border:none;font-size:13px;color:var(--muted);padding:5px 17px;border-radius:7px}.period button[aria-pressed=true],.period button[aria-pressed=true]:hover{background:#00676a;color:white}\n.stats,.row1,.row2{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.row1,.row2{margin-top:18px}.row1{grid-template-columns:1.95fr 1.05fr}.row2{grid-template-columns:repeat(3,minmax(0,1fr))}.box,.stat,.gateCard{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 4px #163f4303;min-width:0}.box{padding:22px 24px}.stat{position:relative;display:block;text-align:left;white-space:normal;padding:18px 21px 17px;min-width:0}.stat[aria-pressed=true]{border:1px solid #148787;box-shadow:0 0 0 .55px #148787;background:linear-gradient(112deg,#f3fbf8 0%,#fff 82%)}button.stat:hover:not(:disabled){background:#f7fbfa;color:inherit;border-color:#7cb8b5}.statName{gap:8px;color:#456268;font-size:14px;font-weight:585}.statName svg{color:#617c82;width:18px;height:18px;flex-shrink:0}.stat[aria-pressed=true] .statName,.stat[aria-pressed=true] .statName svg{color:var(--teal);font-weight:690}.statBody{gap:8px;margin:8px 0 4px}.statBody strong,#nowNumber b{font-size:32px;line-height:1.22;letter-spacing:-.043em}.statBody svg{width:37%;max-width:94px;min-width:0;height:39px}.change{gap:7px;color:var(--soft);font-size:12px;font-weight:450}.change b{display:inline-flex;align-items:center;gap:3px;letter-spacing:0;font-weight:635}.pos{color:#00785d}.neg{color:#ba4d40}.change svg{height:13px;width:13px}\n.legend{gap:16px;font-size:12px;color:var(--soft)}.legend span{display:flex;align-items:center;gap:6px}.legend span:before{content:\"\";width:19px;border-top:2.5px solid #007b79}.legend span+span:before{border-top:2px dashed #a7b8bc}.plot{position:relative;height:225px;margin:17px 0 0;touch-action:pan-y;cursor:crosshair;user-select:none}#plotSvg{width:100%;height:100%;overflow:visible}#plotSvg text{font-size:11.5px;fill:#60777e;letter-spacing:0}.plotNote{font-size:12px;color:var(--soft);line-height:1.65;margin-top:10px}#hair{position:absolute;width:0;border-left:1px dashed #80aeae;top:9px;bottom:30px;pointer-events:none}#hair b{position:absolute;left:-6px;background:#007574;border:2px solid white;box-shadow:0 0 0 1px #007574;width:11px;height:11px;border-radius:50%;transform:translateY(-50%)}#tip{position:absolute;top:8px;pointer-events:none;background:#14393deF;color:#fff;font-size:12.5px;box-shadow:0 4px 16px #193d421a;border-radius:10px;padding:11px 14px;min-width:126px;line-height:1.9;letter-spacing:0}#tip span{display:block;color:#c1d5d6}#tip b{font-size:14px;float:right;margin-left:18px}.see{gap:1px;font-size:12px;color:var(--teal);margin-right:-4px}.see svg{width:15px;height:15px}.minihead,.hint,.scale{color:var(--soft);font-size:12px}.minihead{margin:16px 0 11px}.channel+.channel{margin-top:12px}.channel .label{justify-content:space-between;font-size:13px;gap:10px}.channel .label span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}.channel .label strong{flex:none}.channel .label em{display:inline-block;text-align:right;width:57px;font-weight:450;font-style:normal;color:var(--soft);font-size:12px}.rail{display:block;height:6px;border-radius:5px;background:#edf3f3;margin-top:6px;overflow:hidden}.rail b{display:block;background:#208a89;height:100%;border-radius:inherit}.channel:nth-child(1) .rail b{background:var(--teal)}.channel:nth-child(n+3) .rail b{background:#5dafaa}\n.pulse{display:inline-block;background:#15a575;box-shadow:0 0 0 4px #e0f6ed;width:8px;height:8px;margin:0 11px 2px 4px;border-radius:100%}.off .pulse{background:#7a9297;box-shadow:0 0 0 4px #edf3f3}#nowNumber{margin:15px 0 2px;font-size:15px;font-weight:560}#nowNumber b{margin-right:5px}.histogram{height:52px;display:flex;align-items:end;gap:4px;margin:15px 0 6px}.histogram span{height:100%;display:flex;flex:1;align-items:flex-end}.histogram b{display:block;width:100%;border-radius:3px 3px 0 0;background:#4aa6a0;min-height:2px}.histogram span:hover b{background:#006568}.histogram .nil{background:#d5e4e3}.scale{font-size:11px}.country{display:grid;grid-template-columns:minmax(62px,.95fr) 1.3fr 70px;align-items:center;gap:11px;font-size:13px}.country+.country{margin-top:11px}.country\u003espan{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.country .rail{margin:0}.country strong{text-align:right}#countries{margin-top:17px}#devices{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:24px}.ring{position:relative;width:min(45%,130px);aspect-ratio:1;display:flex;justify-content:center;align-items:center;border-radius:50%;flex-shrink:0}.ring\u003ediv{border-radius:50%;width:71%;height:71%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring small{color:var(--soft);font-size:12px}.ring strong{font-size:18px;letter-spacing:-.04em}.deviceList{flex:1;font-size:13px}.deviceLine{gap:7px}.deviceLine+.deviceLine{margin-top:12px}.deviceLine span{display:inline-flex;align-items:center;gap:6px}.deviceLine i{border-radius:3px;width:9px;height:9px}.deviceLine b{white-space:nowrap}.empty{padding:40px 0;margin:auto;text-align:center;color:var(--soft);font-size:14px}footer{font-size:12px;color:var(--soft);padding:18px 1px 34px;gap:14px;align-items:start}#clock{flex-shrink:0}\n#gate{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:38px 0}.gateCard{padding:42px 38px 28px;width:min(432px,100%);text-align:center;box-shadow:0 10px 34px #073d4107}.locktile{background:#e8f6f2;border-radius:18px;margin:0 auto 19px;width:58px;height:58px;display:grid;place-items:center;color:var(--teal)}.locktile svg{width:28px;height:28px}.gateCard h1{font-size:25px}.gateCard p{font-size:14px;color:#576c70;margin:13px 0 22px;line-height:1.7}.gateCard button{width:100%;min-height:44px;font-size:14px}.gateCard .plain{margin-top:6px;color:#39696d}.security{justify-content:center;gap:5px;padding-top:21px;margin-top:15px;border-top:1px solid var(--line);font-size:12px;color:#61777c}.security svg{height:16px;width:16px}#loading{min-height:300px;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--soft)}.spinner{height:22px;width:22px;border:2px solid #cbdedc;border-top-color:var(--teal);border-radius:50%;animation:turn 1s linear infinite}.busy i{animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}\ndialog{width:min(540px,94%);max-height:90vh;max-height:90dvh;overflow:auto;padding:0;border:0;border-radius:18px;box-shadow:0 24px 90px #102b3040;color:var(--ink);background:white}dialog::backdrop{background:#122a2ee0;opacity:.56}body:has(dialog[open]){overflow:hidden}.dhead,.dfoot{padding:18px 24px;gap:14px;position:sticky;z-index:2;top:0;background:#fff;border-bottom:1px solid var(--line)}.dhead h2{font-size:20px}.dhead button{margin:-4px -6px -4px 0}.dfoot{top:auto;bottom:0;border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end}.dfoot .plain{margin-right:auto}.inside{padding:21px 24px;line-height:1.7;font-size:14px}.callout,.error{color:#185654;background:#ecf7f5;border-radius:10px;font-size:13.5px;padding:13px 16px;line-height:1.65;overflow-wrap:anywhere}.error{color:#943e2f;background:#fff0e8;margin:10px 0 17px;text-align:left}.inside p+.callout{margin:14px 0}.help{font-size:12.5px;color:var(--soft);margin:6px 0 0;line-height:1.65}form label{display:block;margin:16px 0 6px;font-weight:680}form small{margin-left:4px;color:var(--soft);font-weight:500}input{width:100%;font-size:14px;border:1px solid #cedadb;padding:10px 12px;border-radius:8px}input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal);margin:0}.check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:530}details{margin-top:21px;border-top:1px solid var(--line);padding-top:16px}summary{font-weight:680;color:var(--teal)}ol{padding-left:20px;margin:14px 0 0}li{margin-top:12px}code{display:block;color:var(--teal);background:var(--bg);font-size:12px;padding:7px 9px;border-radius:6px;overflow-wrap:anywhere;margin:7px 0;font-family:ui-monospace,Consolas,monospace}.bottomHelp{margin-top:18px}.copyrow{gap:8px}.copyrow code{flex:1}.copyrow button{font-size:12px;padding:5px 8px;min-height:32px}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}td,th{padding:10px 4px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;max-width:220px;overflow-wrap:anywhere}th{font-size:12px;color:var(--soft);font-weight:550}td:not(:first-child){white-space:nowrap}\n@media(max-width:1100px){.wrap{width:94%}.row1,.row2,.stats{gap:13px}.row1,.row2{margin-top:13px}.row1{grid-template-columns:1.65fr 1fr}.box{padding:19px}.stat{padding:17px}#devices{gap:15px}.deviceList{font-size:12px}.country{gap:6px;grid-template-columns:1fr 1.2fr 58px}}\n@media(max-width:950px){.row2{grid-template-columns:1fr 1fr}.row1{grid-template-columns:1.4fr 1fr}.realtime{grid-column:1/-1}.realtimeBody{display:grid;grid-template-columns:35% 1fr;grid-template-rows:auto auto;gap:2px 14px;align-items:center}#nowNumber{grid-row:1;grid-column:1}#nowHint{grid-column:1;grid-row:2}.histogram{grid-row:1;grid-column:2;margin:0}.scale{grid-column:2;grid-row:2}.site{font-size:12px}.statBody strong{font-size:27px}.statName{font-size:13px}.stat{padding:14px}.topbar{gap:13px}.site{padding-left:13px}.topActions{gap:4px}.topActions button{font-size:12px;padding:8px}.brand{font-size:19px}.legend{gap:10px}}\n@media(max-width:790px){.head{margin:23px 0 17px}.wide{display:none}.compact{display:inline}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row1{grid-template-columns:1fr}.row2{grid-template-columns:1fr 1fr}.topbar{min-height:63px}.box{padding:19px 21px}#devices{gap:12px}}\n@media(max-width:650px){.wrap{width:91.5%}.topbar{gap:10px}.brand{font-size:17px;gap:6px}.mark{width:22px;height:22px}.site{font-size:12px;gap:4px;padding-left:10px}.site svg{width:12px;height:12px}.topActions button{min-height:36px}.topActions button[data-action=merge] span,.topActions #openConfig span{display:none}.topActions #openConfig{padding:8px}.head{display:block}.headTitle{justify-content:space-between}h1{font-size:25px}.dates{font-size:12.5px}.actions{margin-top:15px}.period{flex:1}.period button{flex:1}.row2{grid-template-columns:1fr}.realtimeBody{display:block}.histogram{margin:15px 0 6px}.row1,.row2,.stats{gap:11px}.row1,.row2{margin-top:11px}.box,.stat{border-radius:13px}.stat{padding:14px 13px}.statBody strong{font-size:25px}.statBody{margin:7px 0}.change{font-size:11.5px;gap:5px}.statName{gap:6px}.statName svg{width:15px}.legend{gap:9px;font-size:10.5px}.legend span{gap:4px}.legend span:before{width:13px}h2{font-size:16px}.plot{height:197px;margin-top:11px}.plotNote{font-size:11.5px}.box{padding:18px}.ring{width:124px}#devices{gap:28px;justify-content:space-evenly}.deviceList{max-width:190px}footer{flex-wrap:wrap;font-size:11.5px;gap:6px}.inside{padding:16px 18px}.dhead,.dfoot{padding:14px 18px}.gateCard{padding:32px 22px 22px}.security{font-size:11.5px}input{font-size:16px}}\n@media(max-width:385px){.brand{font-size:15px}.mark{width:18px}.topbar{gap:7px}.site{padding-left:7px}.stat{padding:12px 9px}.change{font-size:10.5px}.statBody svg{width:30%}.legend{font-size:10px;gap:7px}.topActions button{padding:6px;font-size:11px}.box{padding:15px}.headTitle{gap:5px}h2{font-size:15px}#devices{gap:16px}.plotNote{font-size:11px}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}}\n[hidden]{display:none!important}";
+
+const programSource=document.currentScript.textContent;
+const csp=document.createElement('meta');
+csp.httpEquiv='Content-Security-Policy';
+csp.content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src https://accounts.google.com/gsi/ https://analyticsdata.googleapis.com; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src data: https://accounts.google.com";
+document.head.append(csp);
+document.head.querySelectorAll('style,meta[name=description]').forEach(el=>el.remove());
+document.title='CV Analytics · 방문 통계';
+document.documentElement.lang='ko';
+const style=document.createElement('style');style.textContent=css;document.head.append(style);
+document.body.removeAttribute('id');document.body.innerHTML=panel;document.documentElement.hidden=false;
+
+function combineExport(raw,source){
+"use strict";
+const files={
+  profile:'profile.jpg',cell:'cell-transducers.jpg',slice:'brain-slice.jpg',implant:'implantable.webp',robot:'clearpoint-robot.webp',
+  live:'live-band.webp',concert:'concert.webp',choir:'choral-concert.webp',glee:'glee-club.webp',pendulums:'pendulums.webp',
+  chorus:'chorus.webp',ensemble:'ensemble.webp',rehearsal:'rehearsal.webp'
+};
+const captionKeys=Object.keys(files);
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const tidy=x=>String(x??'').trim();
+const compact=ary=>ary.filter(Boolean).join('\n');
+const jdata=data=>JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+function http(s){
+ try{const u=new URL(s);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href;}catch{}
+ return '';
+}
+function doiURL(id){
+ const v=tidy(id).replace(/^(doi:\s*|https?:\/\/(dx\.)?doi\.org\/)/i,'');
+ return /^10\.\d{4,9}\/\S+$/i.test(v)?http('https://doi.org/'+v):'';
+}
+const sectionDefaults=['education','languages','awards','experience','publications','conferences','skills','credentials','youth','activities'];
+function orderedKeys(order){
+ if(!Array.isArray(order)||order.length!==sectionDefaults.length||!sectionDefaults.every(k=>order.includes(k)))throw Error('섹션 순서에 빠졌거나 중복된 항목이 있습니다.');
+ return order.slice();
+}
+function renderPage(data,pics,style,behavior,separate=false,previewOnly=false){
+ const d=JSON.parse(JSON.stringify(data,(_,s)=>typeof s==='string'?tidy(s):s));
+ delete d.reportTarget;
+ const p=d.profile,esc=escapeHtml,themes=['navy','wine','teal'],design=themes.includes(d.design)?d.design:'navy';
+ const enName=p.name[0]||p.name[1]||'CV',koName=p.name[1]||enName;
+ const translated=(en,ko)=>{
+  if(!en&&!ko)return '';
+  if(!en||!ko||en===ko)return esc(en||ko);
+  const bilingual=esc(en).replace(/\(([^()]*[가-힣][^()]*)\)/gu,'<span lang="ko" class="kname">($1)</span>');
+  return '<span lang="en" class="english">'+bilingual+'</span><span lang="ko" class="korean">'+esc(ko)+'</span>';
+ };
+ const text=pair=>pair?translated(pair[0],pair[1]):'';
+ const a=(href,txt,cls='')=>href&&txt?'<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(href)+'">'+txt+'</a>':txt;
+ const tag=(name,txt,cls='')=>txt?'<'+name+(cls?' class="'+cls+'"':'')+'>'+txt+'</'+name+'>':'';
+ const dot='<span class="sep" aria-hidden="true"> · </span>';
+ const line=items=>items.filter(Boolean).join(dot);
+ const byline=s=>{
+  let out=esc(s);
+  if(enName!=='CV'&&out.includes(esc(enName)))out=out.split(esc(enName)).join('<strong>'+esc(enName)+'</strong>');
+  else if(enName==='Minseok Koo')out=out.split('Koo, M.').join('<strong>Koo, M.</strong>');
+  return out.replaceAll('†','<sup>†</sup>');
+ };
+ const img=key=>{
+  if(!pics[key])return '';
+  const src=separate?'images/'+files[key]:pics[key];
+  const [altEn,altKo]=d.photos[key];
+  return '\x3cimg data-photo="'+key+'" src="'+src+'" alt="'+esc(altKo||altEn)+'" data-en="'+esc(altEn||altKo)+'" data-ko="'+esc(altKo||altEn)+'"'+(key==='profile'?' width="160" height="212" class="portrait"':' decoding="async"')+'>';
+ };
+ function gallery(research){
+  const keys=(research?captionKeys.slice(1,5):captionKeys.slice(5)).filter(k=>pics[k]);
+  if(!keys.length)return '';
+  return '<div class="photos '+(research?'research':'music')+'" data-count="'+keys.length+'">\n'+keys.map(k=>'<figure><button type="button" class="zoom" aria-haspopup="dialog">'+img(k)+'</button>'+ (research?tag('figcaption',text(d.photos[k])):'')+'</figure>').join('\n')+'\n</div>';
+ }
+ const section=(id,en,ko,content,additional='')=>content?'<section id="'+id+'">\n<div class="heading"><h2>'+translated(en,ko)+'</h2>'+additional+'</div>\n'+content+'\n</section>':'';
+ const subgroup=(en,ko,content,id='')=>content?'<div class="subset"'+(id?' id="'+id+'"':'')+'><h3>'+translated(en,ko)+'</h3>\n'+content+'</div>':'';
+ const list=(items,cls)=>tag('ul',compact(items),cls);
+ const dated=(date,html,cls='')=>html?'<li'+(cls?' class="'+cls+'"':'')+'>'+tag('div',html,'entry')+tag('span',date,'date')+'</li>':'';
+ // Only hard line breaks delimit entries. Leave source text intact for editing.
+ function notes(key,pair,inlineLink){
+  const isJob=key==='experience'||key==='selectedExperience';
+  const source=pair.map(value=>value.trim());
+  const marker=/^(?:[•●▪◦‣]\s*|[-*]\s+)/u;
+  const makeContent=(idx)=>{
+   const value=source[idx]||(key==='education'?'':source[1-idx]);
+   const lines=value.split(/\r\n?|\n|\u2028|\u2029/).map(s=>s.trim()).filter(Boolean);
+   const items=lines.map(s=>s.replace(marker,'').trim()).filter(Boolean);
+   const asList=items.length>1||(idx===1&&isJob)||lines.some(t=>marker.test(t));
+   const markup=s=>idx===0?esc(s).replace(/\(([^()]*[가-힣][^()]*)\)/gu,'<span lang="ko" class="kname">($1)</span>'):esc(s);
+   const lang=idx?'ko':'en',cls=idx?'korean':'english';
+   if(!items.length)return '';
+   const element=asList?'ul':'span';
+   const html=asList?items.map(s=>tag('li',markup(s))).join(''):markup(items[0])+(inlineLink?', ':'');
+   return '<'+element+' lang="'+lang+'" class="'+cls+(asList?' points':'')+'">'+html+'</'+element+'>';
+  };
+  const markup=makeContent(0)+makeContent(1)+inlineLink;
+  if(!markup)return '';
+  const optional=key==='education'&&!inlineLink&&(!source[0]||!source[1]);
+  return tag('div',markup,'note'+(optional?(source[0]?' english':' korean'):''));
+ }
+ function rows(key){
+  const jobs=key==='experience'||key==='selectedExperience';
+  return list(d[key].map(r=>{
+   const link=r.url&&http(r.url)?a(http(r.url),text(r.link)||esc(r.url),'context-link'):'';
+   const title=tag('strong',text(r.title),'entry-title'),sub=tag('div',text(r.sub),'sub');
+   const inline=key==='education'&&link&&r.url.includes('pitt.edu');
+   const detail=notes(key,r.note,inline?link:'');
+   return dated(text(r.date),compact([title,sub,detail,inline?'':tag('div',link,'ref')]));
+  }),'entries '+(jobs?'experience':key));
+ }
+ function papers(key){
+  return list(d[key].map(r=>{
+   const title=text(r.title);if(!title)return '';
+   let metric=r.status?text(r.status):line([r.jif?'JIF '+esc(r.jif):'',r.top?translated('Top '+r.top.replace(/%$/,'')+'%','상위 '+r.top.replace(/%$/,'')+'%'):'',esc(r.q)]);
+   const authorRole=key==='representative'&&r.author.includes(enName+'†')?translated('Co-first author','공동 제1저자'):'';
+   const venue=line([tag('i',esc(r.journal)),tag('span',metric,'metric'),tag('span',authorRole,'contribution')]);
+   return dated(esc(r.year),compact([tag('div',a(doiURL(r.doi),title,'paper-link'),'paper-title'),tag('div',byline(r.author),'byline'),tag('div',venue,'journal')]));
+  }),'entries bibliography');
+ }
+ const meetings=()=>list(d.conferences.map(r=>dated(esc(r.year),text(r.title))),'entries meetings');
+ const items=key=>tag('dl',compact(d[key].map(r=>(text(r.title)||text(r.body))?'<div>'+tag('dt',text(r.title))+tag('dd',text(r.body))+'</div>':'')),key);
+ const links=[p.email?a('mailto:'+encodeURIComponent(p.email).replace(/%40/g,'@'),translated('Email','이메일')).replace('<a ',()=>'<a data-email="'+esc(p.email)+'" '):'',http(p.linkedin)?a(http(p.linkedin),'LinkedIn'):'',http(p.scholar)?a(http(p.scholar),'Google Scholar'):''].filter(Boolean).join('\n');
+ const heading=compact([
+   '<div class="masthead"><a href="#top" class="site-title">Curriculum Vitae (CV)</a>',
+   '<div class="switch" role="radiogroup" aria-label="Language · 언어">',
+   '<label><input id="kr" type="radio" name="language" value="ko" aria-label="KR · 한국어" autocomplete="off" checked><span>KR</span></label><span class="divider" aria-hidden="true">|</span><label><input id="en" type="radio" name="language" value="en" aria-label="EN · English" autocomplete="off"><span>EN</span></label>',
+   '</div></div>',
+   '<header class="intro'+(pics.profile?'':' no-portrait')+'">',
+   img('profile'),'<div class="identity"><h1>'+translated(enName,koName)+'</h1>',
+   tag('p',text(p.role),'role'),tag('p',text(p.lab),'lab'),tag('p',text(p.dept),'dept'),tag('p',text(p.advisor),'advisor'),tag('div',links,'contact'),'</div></header>',
+   text(p.bio)?'<p id="about"><strong>'+translated('Research Interest :','연구 관심 분야')+'</strong> '+text(p.bio)+'</p>':''
+ ]);
+ const publications=compact([
+   subgroup('Representative','대표 논문',papers('representative')),
+   subgroup('Other Publications','그 외 게재 논문',papers('papers')),
+   subgroup('Preprints','사전 공개 논문',papers('preprints'))
+ ]);
+ const equal=[...d.representative,...d.papers,...d.preprints].some(r=>r.author.includes('†'));
+ const scholar=http(p.scholar)?a(http(p.scholar),'Google Scholar','scholar'):'';
+ const blocks={
+   education:section('education','Education','학력',rows('education')),
+   awards:section('awards','Honors & Awards','수상 및 장학 내역',compact([subgroup('Selected','주요 수상',rows('selected')),subgroup('Other Honors & Awards','기타 수상 및 장학 내역',rows('awards'))])),
+   experience:section('experience','Research and Industry Experience','연구 및 산업체 경력',compact([
+     subgroup('Selected Experience','주요 경력',rows('selectedExperience'),'selected-experience'),
+     subgroup('Other Experience','기타 경력',rows('experience'),'other-experience')
+   ])),
+   publications:section('publications','Publications','연구 논문',compact([publications,(equal&&publications?tag('p',translated('† Equal contribution.','† 공동 기여 저자.'),'footnote'):''),gallery(true)]),scholar),
+   conferences:section('conferences','Conferences','학술대회',meetings()),
+   skills:section('skills','Technical Skills','연구 및 기술 역량',items('skills')),
+   credentials:section('credentials','Certifications & Memberships','자격 및 회원 이력',rows('credentials')),
+   languages:section('languages','Language Skills','어학 성적',items('languages')),
+   youth:section('youth','Youth Experience','청소년기 영재교육 및 수상',rows('youth')),
+   activities:section('activities','Extracurricular Activities','대외활동',compact([gallery(false),rows('activities')]))
+ };
+ const bodySections=compact(orderedKeys(d.sectionOrder).map(k=>blocks[k]));
+ const modal='<dialog aria-label="Photo gallery · 사진 보기"><div class="viewer"><div class="toolbar"><span class="count"></span><button type="button" data-do="close">'+translated('Close','닫기')+' <span aria-hidden="true">×</span></button></div><img class="large" alt=""><div class="toolbar controls"><button type="button" data-do="prev">'+translated('Previous','이전')+'</button><span class="description" aria-live="polite" aria-atomic="true"></span><button type="button" data-do="next">'+translated('Next','다음')+'</button></div></div></dialog>';
+ const records=separate?'':'\x3cscript type="application/json" id="cv-data">'+jdata(d)+'</'+'script>';
+ const runtime=separate?'\x3cscript src="language.js"></'+'script>':'<scr'+'ipt>\n'+behavior+'\n</'+'script>';
+ return compact(['<!doctype html>','<html lang="ko" data-design="'+design+'">','<head>',
+ '<meta charset="utf-8">',previewOnly?'':trackingMarkup(d.measurementId),'<meta name="viewport" content="width=device-width, initial-scale=1">',
+ '<title>'+esc(koName)+' | Curriculum Vitae (CV)</title>',
+ '<meta name="description" content="'+esc([koName,p.role[1]||p.role[0],p.lab[1]||p.lab[0]].filter(Boolean).join(' · '))+'">',
+ '<meta name="referrer" content="strict-origin-when-cross-origin">','<link rel="icon" href="data:,">',
+ separate?'<link rel="stylesheet" href="style.css">':'<style>\n'+style+'\n</style>',
+ '<noscript><style>html:has(#en:checked) .korean{display:none}html:has(#en:checked) .english{display:inline}.zoom{cursor:auto}</style></noscript>',
+ '</head>','<body id="top">',heading,'<main>',bodySections,'</main>',
+ '<footer><span>© '+translated(enName,koName)+'</span><a href="#top">'+translated('Back to Top','맨 위로')+'</a></footer>',modal,records,runtime,'</body>','</html>'])+'\n';
+}
+const themes=['navy','wine','teal'], copy=x=>JSON.parse(JSON.stringify(x));
+function validCV(raw){
+ function bad(){throw Error('이 파일은 v4~v8에서 저장한 한영 통합 CV 형식이 아닙니다.')}
+ function check(model,x){
+  if(typeof model==='string')return typeof x==='string'?x:bad();
+  if(typeof model==='number')return model===x?x:bad();
+  if(model===formModel.sectionOrder)return orderedKeys(x);
+  if(Array.isArray(model)){
+   if(!Array.isArray(x))return bad();
+   if(typeof model[0]==='string')return x.length===2?model.map((a,i)=>check(a,x[i])):bad();
+   return x.map(row=>check(model[0],row));
+  }
+  if(!x||typeof x!=='object'||Array.isArray(x))return bad();
+  return Object.fromEntries(Object.keys(model).map(k=>[k,check(model[k],x[k])]));
+ }
+ const value=check(formModel,upgradeCV(raw));
+ if(!themes.includes(value.design))bad();
+ value.measurementId=cleanID(value.measurementId);
+ value.reportTarget=reportAddress(value.reportTarget);
+ return value;
+}
+function validPics(value){
+ if(!value||typeof value!=='object'||Array.isArray(value))throw Error('사진을 읽을 수 없습니다.');
+ const out={};
+ for(const [key,uri] of Object.entries(value)){
+  if(!captionKeys.includes(key)||typeof uri!=='string'||!/^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/]+={0,2}$/.test(uri))throw Error('사진 데이터가 올바르지 않습니다.');
+  out[key]=uri;
+ }
+ return out;
+}
+
+const cleanID=value=>{
+ const s=String(value??'').trim().toUpperCase();
+ if(s&&!/^G-[A-Z0-9]{4,20}$/.test(s))throw Error('G-로 시작하는 측정 ID를 확인하세요. 숫자로만 된 스트림 ID는 사용할 수 없습니다.');
+ return s;
+};
+
+const reportAddress=()=>'',upgradeCV=v=>v,formModel={"version":8,"profile":{"name":["",""],"role":["",""],"lab":["",""],"dept":["",""],"advisor":["",""],"bio":["",""],"email":"","linkedin":"","scholar":""},"education":[{"date":["",""],"title":["",""],"sub":["",""],"note":["",""],"link":["",""],"url":""}],"selected":[{"date":["",""],"title":["",""],"sub":["",""],"note":["",""],"link":["",""],"url":""}],"awards":[{"date":["",""],"title":["",""],"sub":["",""],"note":["",""],"link":["",""],"url":""}],"selectedExperience":[{"date":["",""],"title":["",""],"sub":["",""],"note":["",""],"link":["",""],"url":""}],"experience":[{"date":["",""],"title":["",""],"sub":["",""],"note":["",""],"link":["",""],"url":""}],"representative":[{"title":["",""],"author":"","journal":"","year":"","doi":"","jif":"","top":"","q":""}],"papers":[{"title":["",""],"author":"","journal":"","year":"","doi":"","jif":"","top":"","q":""}],"preprints":[{"title":["",""],"author":"","journal":"","year":"","doi":"","status":["",""]}],"conferences":[{"year":"","title":["",""]}],"skills":[{"title":["",""],"body":["",""]}],"credentials":[{"date":["",""],"title":["",""],"sub":["",""],"note":["",""],"link":["",""],"url":""}],"languages":[{"title":["",""],"body":["",""]}],"youth":[{"date":["",""],"title":["",""],"sub":["",""],"note":["",""],"link":["",""],"url":""}],"activities":[{"date":["",""],"title":["",""],"sub":["",""],"note":["",""],"link":["",""],"url":""}],"photos":{"profile":["",""],"cell":["",""],"slice":["",""],"implant":["",""],"robot":["",""],"live":["",""],"concert":["",""],"choir":["",""],"glee":["",""],"pendulums":["",""],"chorus":["",""],"ensemble":["",""],"rehearsal":["",""]},"design":"","sectionOrder":["education","languages","awards","experience","publications","conferences","skills","credentials","youth","activities"],"measurementId":"","reportTarget":""},tagTemplate="// Measure one live top-level CV document. No tag loads from a file, preview or other site.\n(()=\u003e{\n 'use strict';\n if(location.origin!=='https://minseokstevekoo.github.io'||window.self!==window.top||\n    !['/','/index.html'].includes(location.pathname)||window.__cvPageMeasured)return;\n if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;\n const id='__MEASUREMENT_ID__';\n if(window['ga-disable-'+id]===true)return;\n function init(){\n  if(window.__cvPageMeasured||document.prerendering)return;\n  window.__cvPageMeasured=true;\n  const landing=new URL('/',location.origin);\n  const language=new URLSearchParams(location.search).get('lang');\n  if(language==='ko'||language==='en')landing.searchParams.set('lang',language);\n  let ref='';\n  try{const url=new URL(document.referrer);if(['https:','http:'].includes(url.protocol))ref=url.origin+'/'}catch{}\n  window.dataLayer=window.dataLayer||[];\n  const gtag=window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};\n  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});\n  gtag('js',new Date());\n  gtag('config',id,{\n   send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,\n   page_location:landing.href,page_referrer:ref,cookie_domain:location.hostname,cookie_flags:'SameSite=Lax;Secure'\n  });\n  const script=document.createElement('script');\n  script.async=true;script.referrerPolicy='origin';\n  script.src='https://www.googletagmanager.com/gtag/js?id='+id;\n  document.head.appendChild(script);\n }\n if(document.prerendering)document.addEventListener('prerenderingchange',init,{once:true});\n else init();\n})();";
+function trackingMarkup(value){
+ const id=cleanID(value);
+ return id?'<script>\n'+tagTemplate.replace('__MEASUREMENT_ID__',id)+'\n</'+'script>':'';
+}
+
+ const record=raw.match(/<script type="application\/json" id="cv-data">([\s\S]*?)<\/script>/);
+ if(!record)throw Error('v8 편집기에서 저장한 공개용 index.html을 선택하세요.');
+ let rawData;
+ try{rawData=JSON.parse(record[1])}catch{throw Error('CV 정보가 손상되었습니다.')}
+ if(rawData?.version!==8)throw Error('v8 홈페이지를 선택하세요.');
+ const data=validCV({...rawData,reportTarget:''});
+ if(data.measurementId&&data.measurementId!=='G-V0QRLZWPNQ')throw Error('다른 측정 ID가 지정된 CV입니다. v8에서 원래 CV 측정 ID를 설정하세요.');
+ const images=Object.create(null);
+ for(const m of raw.matchAll(/<img data-photo="([^"]+)" src="([^"]*)"/g)){
+  if(Object.hasOwn(images,m[1]))throw Error('중복된 사진입니다.');
+  images[m[1]]=m[2];
+ }
+ const html=renderPage(data,validPics(images),"/* A single responsive column for both languages. */\n:root {\n  color-scheme:light;\n  --ink:#232c38; --body:#354154; --muted:#526276;\n  --accent:#102f60; --name:var(--accent); --link:#155eba;\n  --line:#b8c7d9; --light:#e5eaf1; --mark:#194582;\n  --plain:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Helvetica Neue\",Arial,\"Apple SD Gothic Neo\",\"Malgun Gothic\",\"Noto Sans CJK KR\",sans-serif;\n  --heading:var(--plain); --gridgap:1.5rem;\n  scroll-padding-top:5rem;\n}\n:root[data-design=wine] {\n  --accent:#731632; --name:#69122b; --link:#872448; --line:#ab7a8c; --mark:#78142f;\n  --ink:#252329; --body:#39363c; --muted:#63575e; --light:#eee5e8;\n  --heading:Georgia,\"Times New Roman\",\"AppleMyungjo\",\"Batang\",\"Noto Serif CJK KR\",serif;\n}\n:root[data-design=teal]{\n  --accent:#025c61; --name:#222829; --link:#00676c; --line:#94adaf; --mark:#07989a;\n  --ink:#222829; --body:#313b3f; --muted:#526365; --light:#e1ebea;\n}\n* {box-sizing:border-box}\nhtml,body{margin:0;background:white;overflow-anchor:none}\nbody {\n  width:min(100% - 3.75rem,61.25rem); margin:1.55rem auto 2rem;\n  font:1rem/1.55 var(--plain); color:var(--ink); overflow-wrap:anywhere;\n  -webkit-text-size-adjust:100%;\n}\nhtml[lang=ko] .english,html[lang=en] .korean{display:none}\nhtml[lang=ko] body{word-break:keep-all;line-height:1.65}\nh1,h2,h3,ul,p,dl,dd,figure{margin:0}\nul{list-style:none;padding:0}\na{color:var(--link);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-underline-offset:.21em;text-decoration-thickness:1px}\na:hover,a:focus-visible{color:var(--accent);text-decoration-color:currentColor}\na:focus-visible,input:focus-visible+span,button:focus-visible{outline:2px solid var(--link);outline-offset:4px;border-radius:1px}\nbutton{border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer}\nimg{display:block;max-width:100%}\nh1,h2,h3,.site-title{font-family:var(--heading);line-height:1.24;font-weight:700;color:var(--accent);text-wrap:balance}\n.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0 .75rem;border-bottom:1px solid var(--line);background:white;position:sticky;top:0;z-index:4}\n.site-title{font-size:1.78rem;letter-spacing:-.033em;text-decoration:none}\n.switch{display:inline-flex;align-items:center;flex:none;font-size:.94rem;font-weight:500;color:var(--muted);letter-spacing:.055em;margin-right:-.47rem}\n.switch label{display:grid;position:relative;place-items:center;min-width:2.7rem;min-height:2.65rem;cursor:pointer}\n.switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}\n.switch label:hover span,.switch input:checked+span{color:var(--accent);font-weight:750}\n.divider{color:#92a0ac;font-weight:400}\n.intro{display:grid;grid-template-columns:9.65rem minmax(0,1fr);align-items:center;gap:2.05rem;margin:1.8rem 0 1.3rem}\n.no-portrait{display:block}\n.portrait{width:100%;height:auto;aspect-ratio:327/434;object-fit:cover}\nh1{font-size:2.42rem;letter-spacing:-.032em;color:var(--name);margin-bottom:.5rem}\nhtml[lang=ko] h1{letter-spacing:.008em}\n.identity p{color:var(--body)}\n.identity .role{font-size:1.08rem;font-weight:550;color:var(--ink)}\n.identity .dept,.identity .advisor{color:var(--muted);font-size:.98rem}\n.contact{display:flex;flex-wrap:wrap;column-gap:1.32rem;row-gap:.6rem;margin-top:.75rem;font-weight:500}\n#about{color:var(--body);line-height:1.6}\n#about strong{color:var(--accent);margin-right:.28em}\nsection{margin-top:2rem;border-top:1px solid var(--line);position:relative}\nsection::before{content:\"\";width:4.25rem;height:3px;position:absolute;top:-2px;background:var(--mark)}\n.heading{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin:1rem 0 1.08rem;break-after:avoid}\nh2{font-size:1.46rem;letter-spacing:-.018em}\nh3{font-size:1.07rem;font-weight:650;margin:0 0 .78rem;letter-spacing:-.008em;break-after:avoid}\n.scholar{font-weight:500;font-size:.96rem}\n.subset+.subset{margin-top:1.38rem;border-top:1px solid var(--light);padding-top:1.15rem}\n.entries\u003eli{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--gridgap);align-items:baseline;break-inside:avoid}\n.entry{min-width:0}\n.entry-title,.paper-title,dt{font-weight:640;color:var(--ink)}\n.entry-title{font-size:1.034rem}\n.kname{word-break:keep-all;font-size:.94em;font-weight:500;color:var(--body)}\n.date{font-size:.94rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.52;white-space:nowrap;justify-self:end}\n.entries\u003eli+li{margin-top:.85rem}\n.education\u003eli+li,.experience\u003eli+li,.bibliography\u003eli+li{margin-top:1.18rem}\n.sub{color:var(--body)}\n.note,.byline,.footnote{color:var(--muted);font-size:.945rem}\n.note,.journal,.ref{margin-top:.14rem}\n.context-link{font-size:.94rem}\n.paper-title{line-height:1.48}\n.paper-link{text-decoration:none;color:inherit}\n.paper-link:hover,.paper-link:focus-visible{text-decoration:underline;color:var(--link)}\n.byline{margin-top:.12rem}\n.byline strong{color:var(--ink);font-weight:650}\nsup{font-size:.73em;line-height:0}\n.journal{font-size:.955rem;line-height:1.65}\n.journal i{font-weight:550}\n.metric{color:var(--accent);font-weight:580;font-variant-numeric:tabular-nums;display:inline-block}\n.contribution{color:var(--muted)}\n.sep{color:#8090a0}\n.footnote{margin-top:1rem}\n.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.82rem}\n.photos figure{min-width:0}\n.zoom{display:block;width:100%;cursor:zoom-in}\n.zoom img{object-fit:cover;width:100%;height:auto}\n.zoom:hover img{opacity:.93}\n.research{margin-top:1.45rem;border-top:1px solid var(--light);padding-top:1.5rem}\n.research img{aspect-ratio:1/1;background:#f5f6f7}\n.research img[data-photo=robot]{object-fit:contain;background:white}\nfigcaption{color:var(--muted);text-align:center;text-wrap:balance;font-size:.875rem;line-height:1.4;margin-top:.52rem}\n.music{gap:.64rem;margin-bottom:1.55rem}\n.music img{aspect-ratio:1.89/1}\n.note .points{list-style:disc outside;padding-inline-start:.98rem}\n.note .points\u003eli{display:list-item;break-inside:avoid}\n.note .points\u003eli+li{margin-top:.1rem}\n.note .points\u003eli::marker{color:var(--accent);font-size:.92em}\n.note .inline-ref{display:inline}\n.meetings .entry{color:var(--body);font-size:.985rem}\n.meetings\u003eli+li{margin-top:.39rem}\n.skills\u003ediv{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem}\n.skills\u003ediv+div{margin-top:.84rem}\ndd{color:var(--body)}\n.languages{display:grid;grid-template-columns:repeat(3,1fr)}\n.languages\u003ediv+div{border-left:1px solid var(--light);padding-left:2rem}\n.languages dt{color:var(--accent)}\nfooter{margin-top:2.3rem;padding:1.15rem 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.94rem;color:var(--muted)}\ndialog{border:none;background:#fff;color:var(--ink);padding:0;max-width:96vw;max-height:98dvh}\ndialog::backdrop{background:#0b111de3}\nhtml:has(dialog[open]){overflow:hidden}\n.viewer{display:grid;padding:0 1rem .1rem}\n.toolbar{display:flex;gap:1rem;align-items:center;justify-content:space-between;font-size:.94rem}\n.toolbar button{color:var(--accent);font-weight:600;min-height:2.8rem;flex:none}\n.toolbar .description{text-align:center;text-wrap:balance;line-height:1.35;padding:.6rem 0}\n.large{width:min(87vw,58rem);height:min(70vh,46rem);object-fit:contain;background:#f7f8fa}\nhtml[data-design=wine] .masthead,html[data-design=wine] section{border-color:var(--accent);border-width:3px;border-style:double none none}\nhtml[data-design=wine] .masthead{border-style:none none double}\nhtml[data-design=wine] section::before,html[data-design=teal] section::before{display:none}\nhtml[data-design=wine] .site-title{letter-spacing:-.015em}\nhtml[data-design=wine] .date{font:italic 1.03rem/1.45 var(--heading)}\nhtml[data-design=wine] :is(.identity .role,.identity .lab,.contact){font:normal 1.13rem/1.48 var(--heading);color:var(--name)}\nhtml[data-design=wine] h2{font-size:1.59rem}\nhtml[data-design=wine] h3{font-size:1.19rem}\nhtml[data-design=teal] section{border:none;margin-top:2.25rem}\nhtml[data-design=teal] h2{color:var(--ink);border-left:.29rem solid var(--mark);padding-left:.72rem}\nhtml[data-design=teal] .entries\u003eli{grid-template-columns:10.6rem 1fr;column-gap:1.2rem}\nhtml[data-design=teal] :is(.bibliography,.awards,.selected,.youth,.credentials)\u003eli{grid-template-columns:6rem 1fr}\nhtml[data-design=teal] .entry{grid-column:2;grid-row:1}\nhtml[data-design=teal] .date{grid-column:1;grid-row:1;justify-self:start;white-space:normal}\n@media (max-width:49rem){\n body{width:calc(100% - 2.5rem);--gridgap:.88rem}\n .intro{gap:1.4rem;grid-template-columns:8.45rem minmax(0,1fr)}\n .photos{gap:.58rem}\n .skills\u003ediv{grid-template-columns:10.5rem 1fr;gap:1rem}\n .languages\u003ediv+div{padding-left:1.1rem}\n html[data-design=teal] .entries\u003eli{grid-template-columns:9.4rem 1fr}\n}\n@media (max-width:40rem){\n body{width:calc(100% - 2.25rem);margin-top:.48rem}\n .site-title{font-size:clamp(1.08rem,5.22vw,1.5rem);letter-spacing:-.03em}\n .masthead{gap:.4rem;padding:.24rem 0 .4rem}\n .switch{font-size:.875rem;margin-right:-.51rem}\n .switch label{min-width:2.24rem}\n .intro{display:flow-root;margin:1.25rem 0 .95rem}\n .portrait{width:27%;max-width:7.5rem;float:left;margin:.22rem 1.05rem .6rem 0}\n h1{font-size:1.83rem;margin-bottom:.36rem}\n .identity .role,.identity .lab,.identity .advisor,.identity .dept{line-height:1.45;text-wrap:pretty}\n .identity .role{font-size:1rem}\n .identity .lab{display:flow-root;margin-top:.35rem}\n .identity .dept{clear:both;padding-top:.46rem}\n .identity .advisor{margin-top:.18rem}\n .contact{gap:.65rem 1.05rem;margin-top:.65rem}\n html[data-design=wine] .identity :is(.role,.lab){font-size:1.045rem}\n section,html[data-design=teal] section{margin-top:1.65rem}\n .heading{margin:.9rem 0 1rem}\n h2,html[data-design=wine] h2{font-size:1.3rem}\n .entries\u003eli,html[data-design=teal] .entries\u003eli{display:flex;flex-direction:column;align-items:stretch;gap:.12rem}\n .date{order:-1;font-size:.89rem;white-space:normal}\n .entries\u003eli+li{margin-top:1.15rem}\n .entries.meetings\u003eli+li{margin-top:.66rem}\n .meetings .entry{line-height:1.43}\n .entry-title{font-size:1.01rem}\n .note{margin-top:.22rem}\n .photos{grid-template-columns:repeat(2,minmax(0,1fr))}\n .research{row-gap:1.08rem}\n .music{gap:.46rem}\n .skills\u003ediv{display:block}\n .skills dt{margin-bottom:.12rem}\n .languages{display:block}\n .languages\u003ediv,.languages\u003ediv+div{display:grid;grid-template-columns:6.8rem 1fr;border:0;padding:0;column-gap:.4rem}\n .languages\u003ediv+div{margin-top:.55rem}\n .languages dd{font-variant-numeric:tabular-nums}\n .viewer{padding:0 .66rem}\n .toolbar{font-size:.9rem;gap:.5rem}\n .toolbar .description{font-size:.875rem;min-width:0}\n .large{max-height:calc(96dvh - 9rem)}\n}\n@media (max-width:26rem){\n body{width:calc(100% - 1.75rem)}\n .portrait{width:25%;margin-right:.75rem}\n .identity .lab{clear:both;padding-top:.25rem}\n .contact{font-size:.94rem;column-gap:.76rem}\n}\n@media print {\n @page{size:A4;margin:14mm}\n body{width:100%;margin:0;font-size:10pt;line-height:1.32}\n .masthead{position:static;padding:0 0 .3rem}\n .switch,footer,dialog{display:none}\n .intro{grid-template-columns:27mm 1fr;gap:6mm;margin:4mm 0}\n h1{font-size:19pt}\n .site-title{font-size:14pt}\n h2,.heading h2{font-size:13pt!important}\n h3{font-size:11pt!important}\n .contact{margin-top:2mm}\n .identity p,.entries .entry-title,.entries .date,.identity .role,.contact,.byline,.journal,.footnote,.note,.ref,.context-link,figcaption{font-size:9.8pt!important}\n a{color:inherit;text-decoration:none}\n .contact a[href^=\"mailto:\"]{font-size:0}.contact a[href^=\"mailto:\"]::after{content:attr(data-email);font-size:9.8pt}\n section,.research,html[data-design=teal] section{margin-top:5mm}\n .heading{margin:3mm 0}\n .subset+.subset{margin-top:3mm;padding-top:3mm}\n .entries\u003eli+li{margin-top:2.8mm}\n .photos,.skills\u003ediv,.languages,.intro{break-inside:avoid}\n .research{padding-top:3mm}\n .music{margin-bottom:3mm}\n}",language);
+ return compose(html,source);
+}
+// Offline updates take only bilingual JSON and the tagged image data from a v8 export.
+function wireMerge(){
+ const input=$('newCV'),button=$('buildCV'),note=$('mergeStatus');
+ let doc='',seq=0;
+ input.onchange=async()=>{
+  const id=++seq;
+  button.disabled=true;doc='';note.textContent='';
+  const file=input.files[0];if(!file)return;
+  try{
+   if(file.size>44000000)throw Error('홈페이지 파일은 44 MB 이하로 선택해 주세요.');
+   const raw=await file.text();
+   if(id!==seq)return;
+   doc=combineExport(raw,programSource);note.textContent='CV 데이터를 확인했습니다. 저장한 파일을 열어 확인하세요.';button.disabled=false;
+  }catch(err){note.textContent=err.message||'v8 편집기에서 저장한 홈페이지를 선택하세요.'}
+ };
+ button.onclick=()=>{
+  if(!doc)return;
+  const a=document.createElement('a');
+  a.download='index.html';a.href=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'}));
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  note.textContent='통합 파일을 내려받습니다. GitHub에 올릴 때 이름이 index.html인지 확인하세요.';
+ };
+ $('merge').addEventListener('close',()=>{seq++;doc='';button.disabled=true;input.value='';note.textContent=''});
+}
+function compose(html,source){
+ const end='</'+'script>';
+ const header='<meta charset="utf-8">';
+ const closing='</body>\n</html>';
+ if(!html.includes(header)||!html.includes(closing))throw Error('CV 파일 구조가 올바르지 않습니다.');
+ const tagged=html.replace(header,()=>header+'\n<script id="router">\n'+router+'\n'+end)
+  .replace('<script>\n// Measure','<script>\nif(!document.documentElement.hasAttribute("data-stats")){\n// Measure')
+  .replace('})();\n'+end+'\n<meta name="viewport"',()=> '})();\n}\n'+end+'\n<meta name="viewport"')
+  .replace('<script>\n'+language+'\n'+end,()=>'<script>\nif(!document.documentElement.hasAttribute("data-stats")){\n'+language+'\n}\n'+end);
+ return tagged.replace(closing,()=>'<script id="dashboard-app">'+source+end+'\n'+closing);
+}
+// The only two remote data endpoints are GA4 read-only report methods.
+const PROD='https://minseokstevekoo.github.io',STREAM='16646706600';
+const SCOPE='https://www.googleapis.com/auth/analytics.readonly';
+const METRICS=['totalUsers','newUsers','sessions','screenPageViews'];
+const DAY=86400000;
+function propertyID(raw){
+ let s=String(raw||'').trim();
+ if(/^https:/.test(s)){
+  let url;try{url=new URL(s)}catch{}
+  s=(url&&url.origin==='https://analytics.google.com'&&url.pathname.startsWith('/analytics/web')&&url.hash.match(/^#\/(?:a\d+)?p(\d+)(?:\/|$|\?)/)?.[1])||'';
+ }
+ if(s===STREAM)throw Error('입력한 번호는 웹 스트림 ID입니다. GA4 관리의 속성 세부정보에서 속성 ID를 확인하세요.');
+ if(!/^[1-9]\d{1,18}$/.test(s))throw Error('GA4의 숫자 속성 ID 또는 CV 속성의 전체 보고서 주소를 입력하세요.');
+ return s;
+}
+function clientID(raw){
+ const v=String(raw||'').trim();
+ if(!/^\d{3,32}(?:-[a-z0-9_-]{6,180})?\.apps\.googleusercontent\.com$/i.test(v))throw Error('웹 애플리케이션의 공개 클라이언트 ID를 입력하세요. 끝이 .apps.googleusercontent.com이어야 합니다.');
+ return v;
+}
+function dayKey(t){return new Date(t).toISOString().slice(0,10).replaceAll('-','')}
+function lastDay(ms,zone){
+ let parts;
+ try{parts=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:zone}).formatToParts(new Date(ms))}
+ catch{return lastDay(ms,'Asia/Seoul')}
+ const get=t=>Number(parts.find(x=>x.type===t).value);
+ return Date.UTC(get('year'),get('month')-1,get('day'));
+}
+const dim=name=>({name});
+const filter=()=>({filter:{fieldName:'streamId',stringFilter:{matchType:'EXACT',value:STREAM}}});
+const ago=i=>i===0?'today':i+'daysAgo';
+function batchBody(n){
+ const base={dateRanges:[{startDate:ago(n-1),endDate:'today'}],dimensionFilter:filter()};
+ const summary={...base,metrics:METRICS.map(dim),dateRanges:[
+  {...base.dateRanges[0],name:'current'},
+  {startDate:ago(2*n-1),endDate:ago(n),name:'previous'}
+ ]};
+ const daily={...base,metrics:METRICS.map(dim),dimensions:[dim('date')],dateRanges:[{startDate:ago(2*n-1),endDate:'today'}]};
+ const group=fields=>({...base,metrics:[dim('sessions')],dimensions:fields.map(dim),orderBys:[{metric:{metricName:'sessions'},desc:true}],limit:'100'});
+ return {requests:[summary,daily,group(['sessionSourceMedium']),group(['countryId','country']),group(['deviceCategory'])]};
+}
+const nowBody=byMinute=>({dimensionFilter:filter(),...(byMinute?{dimensions:[dim('minutesAgo')]}:{}),metrics:[dim(byMinute?'screenPageViews':'activeUsers')]});
+function readRows(r){
+ if(!r||!Array.isArray(r.metricHeaders))throw Error('GA4 보고서 형식을 읽을 수 없습니다. 잠시 뒤 다시 시도하세요.');
+ return (r.rows||[]).map(row=>{
+  const obj=Object.create(null);
+  for(const [i,h] of (r.dimensionHeaders||[]).entries())obj[h.name]=String(row.dimensionValues?.[i]?.value??'');
+  for(const [i,h] of r.metricHeaders.entries()){
+   const value=Number(row.metricValues?.[i]?.value??0);
+   obj[h.name]=Number.isFinite(value)?Math.max(value,0):0;
+  }
+  return obj;
+ });
+}
+const seriesOf=row=>METRICS.map(name=>row?.[name]??0);
+function readBatch(b,n,time){
+ if(!b?.reports||b.reports.length!==5)throw Error('GA4에서 보고서 일부를 받지 못했습니다. 새로고침해 주세요.');
+ const [totals,byDate,channels,regions,devices]=b.reports.map(readRows);
+ const zone=b.reports[0].metadata?.timeZone||'Asia/Seoul',asOf=lastDay(time,zone);
+ const current=totals.find(x=>['current','date_range_0'].includes(x.dateRange));
+ const prior=totals.find(x=>['previous','date_range_1'].includes(x.dateRange));
+ if(totals.length&&!current&&!prior)throw Error('선택 기간을 판별할 수 없습니다. 새로고침해 주세요.');
+ const index=new Map(byDate.map(x=>[x.date,x]));
+ const days=Array.from({length:n*2},(_,k)=>{
+  const day=asOf+(k+1-2*n)*DAY;return {day,values:seriesOf(index.get(dayKey(day)))};
+ });
+ const split=(rows,key)=>rows.filter(x=>x.sessions>0).map(x=>[x[key],x.sessions]);
+ return {asOf,zone,days,totals:seriesOf(current),previous:seriesOf(prior),sources:split(channels,'sessionSourceMedium'),
+  countries:regions.filter(x=>x.sessions>0).map(x=>[x.countryId||x.country,x.sessions,x.country]),
+  devices:split(devices,'deviceCategory'),
+  threshold:b.reports.some(r=>r.metadata?.subjectToThresholding||r.metadata?.dataLossFromOtherRow||r.metadata?.samplingMetadatas?.length)};
+}
+function readRealtime(count,minutes){
+ const value=readRows(count)[0]?.activeUsers??0;
+ let bins=null;
+ if(minutes){
+  bins=Array(30).fill(0);
+  for(const row of readRows(minutes)){
+   const n=Number(row.minutesAgo);if(Number.isInteger(n)&&n>=0&&n<30)bins[29-n]=row.screenPageViews;
+  }
+ }
+ return {value,bins,at:Date.now()};
+}
+async function requestGA(method,body,id,token,signal){
+ if(!['batchRunReports','runRealtimeReport'].includes(method))throw Error('잘못된 보고서 요청입니다.');
+ const address='https://analyticsdata.googleapis.com/v1beta/properties/'+propertyID(id)+':'+method;
+ const ac=new AbortController(),cancel=()=>ac.abort();
+ const timer=setTimeout(cancel,23000);
+ if(signal.aborted)cancel();else signal.addEventListener('abort',cancel,{once:true});
+ try{
+  let response;
+  try{
+   response=await fetch(address,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'strict-origin',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},signal:ac.signal,body:JSON.stringify(body)});
+  }catch{
+   throw Error('Google Analytics에 연결하지 못했습니다. 네트워크와 브라우저의 차단 설정을 확인한 뒤 다시 시도하세요.');
+  }
+  const value=await response.json().catch(()=>null);
+  if(response.ok&&value)return value;
+  const disabled=value?.error?.details?.some(x=>x.reason==='SERVICE_DISABLED');
+  const text=disabled?'웹 클라이언트와 같은 Google Cloud 프로젝트에서 Google Analytics Data API를 사용 설정하세요.':
+   response.status===401?'인증이 만료됐습니다. Google 계정으로 다시 연결하세요.':
+   response.status===403?'이 계정에 속성 조회 권한이 없거나 API가 비활성 상태입니다. CV 속성 ID, Google 계정과 Data API 설정을 확인하세요.':
+   response.status===429?'GA4 요청 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.':
+   [400,404].includes(response.status)?'속성 ID와 Google Analytics 설정을 확인하세요. 올바른 CV 속성이어야 합니다.':
+   'GA4 응답을 읽지 못했습니다. 잠시 후 새로고침하세요.';
+  throw Object.assign(Error(text),{status:response.status});
+ }finally{clearTimeout(timer);signal.removeEventListener('abort',cancel)}
+}
+// Fictional values are used only when the local or explicitly requested demo is active.
+function example(n,time){
+ const zone='Asia/Seoul',asOf=lastDay(time,zone);
+ const days=Array.from({length:n*2},(_,i)=>{
+  const j=180-2*n+i,day=asOf+(i+1-2*n)*DAY;
+  const noise=(x)=>Math.abs(Math.sin(x*583.182+19.42)*7381)%1;
+  const v=Math.round(13+10*(j/180)+9*Math.sin(j*0.57)+8*noise(j)+6*noise(j-1)+
+   32*Math.exp(-(((j-166)/1.55)**2))+25*Math.exp(-(((j-175)/2.3)**2))+19*Math.exp(-(((j-154)/1.25)**2))+(j>150?4:0));
+  const s=Math.round(v*(1.12+.33*noise(j+7)));
+  return {day,values:[v,Math.round(v*(.55+.25*noise(j-5))),s,Math.round(s*(1.16+.5*noise(j-8)))]};
+ });
+ const sum=list=>METRICS.map((_,i)=>Math.round(list.reduce((a,b)=>a+b.values[i],0)*(i===0?.84:1)));
+ const totals=sum(days.slice(n)),previous=sum(days.slice(0,n));
+ const allocate=(labels,weights)=>{
+  let remaining=totals[2];
+  return labels.map((l,i)=>{
+   let c=i===labels.length-1?remaining:Math.round(totals[2]*weights[i]/100);
+   remaining-=c;return [l,c];
+  });
+ };
+ return {asOf,zone,days,totals,previous,
+  sources:allocate(['google / organic','(direct) / (none)','linkedin.com / referral','scholar.google.com / referral','naver / organic','github.com / referral','bing / organic','(other)'],[37.1,24.8,16.2,9.6,5.8,3.5,2]),
+  countries:allocate(['KR','US','GB','DE','JP','FR','CA','AU'],[53.6,24.2,7.2,5.4,3.9,2.5,2]),
+  devices:allocate(['desktop','mobile','tablet'],[62.5,34.2]),
+  now:{value:6,bins:[0,1,1,2,1,0,0,1,3,1,2,0,1,2,5,0,1,3,2,2,1,0,3,4,1,3,2,1,2,1],at:time}};
+}
+const iconPaths={
+ launch:'M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
+ lock:'M8 10V7a4 4 0 0 1 8 0v3M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM12 14v3',
+ settings:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ refresh:'M21 3v6h-6M3 21v-6h6M4 9a8.4 8.4 0 0 1 14-3l3 3M3 15l3 3a8.4 8.4 0 0 0 14-3',
+ link:'M9 15l6-6m-4-2 3-3a4.3 4.3 0 0 1 6 6l-3 3m-4 4-3 3a4.3 4.3 0 0 1-6-6l3-3',
+ chart:'M4 4v16h16M8 15l4-5 4 2 5-7',
+ shield:'M12 2c3 2 5 3 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5c3 0 5-1 8-3ZM8 12l3 3 5-6',
+ chevron:'m9 6 6 6-6 6',close:'M6 6l12 12M18 6 6 18', up:'M5 12l7-7 7 7m-7-7v15',down:'M5 12l7 7 7-7m-7 7V4',
+ users:'M14 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a3.5 3.5 0 0 1 0 7M17 14a5 5 0 0 1 5 5v1',
+ new:'M14 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M19 7v6M16 10h6',
+ cursor:'m10 10 11 4-5 2-2 5-4-11ZM4 4l2 2m4-4v3m6-1-2 2M2 10h3m-1 6 2-2',
+ eye:'M2 12C6 4 18 4 22 12 18 20 6 20 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+iconPaths[k]+'"/></svg>';
+const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
+const text=(id,s)=>$(id).textContent=s;
+const shown=(id,v)=>$(id).hidden=!v;
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const pct=(v,total)=>!total?'–':(100*v/total).toFixed(1)+'%';
+const safe=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]);
+const labels=['방문자 수','신규 방문자','방문 횟수','페이지 조회수'];
+const accents=['users','new','cursor','eye'];
+const notes=['기간 내 중복을 제외한 사용자 수입니다. 일별 방문자 수의 합과 다를 수 있어요.','이 기간에 사이트를 처음 방문한 사용자 수입니다.','같은 사용자가 다시 방문해 새 세션을 시작하면 한 번 더 집계됩니다.','같은 페이지를 다시 본 횟수도 포함됩니다.'];
+const pad=n=>String(n).padStart(2,'0');
+const dateText=(millis,long=false)=>{const d=new Date(millis);return long?d.getUTCFullYear()+'. '+pad(d.getUTCMonth()+1)+'. '+pad(d.getUTCDate()):d.getUTCMonth()+1+'/'+d.getUTCDate()};
+const clockText=ms=>new Date(ms).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});
+let report=null,mode='gate',period=30,metric=0,point=-1,plotInfo=null;
+const absent='<p class="empty">이 기간에 집계된 방문이 없어요.</p>';
+function linePath(v,w,h,top,left,max){
+ return v.map((value,i)=>(i?'L':'M')+(left+w*i/(v.length-1)).toFixed(2)+' '+(top+h*(1-value/max)).toFixed(2)).join(' ');
+}
+function spark(k){
+ const daily=report.days.slice(-period).map(d=>d.values[k]),high=Math.max(1,...daily);
+ const s=linePath(daily,88,28,4,1,high),color=['#008480','#4283ac','#8772b7','#be802e'][k];
+ return '<svg viewBox="0 0 90 38" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="f'+k+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".19"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><path d="'+s+'L89 37H1Z" fill="url(#f'+k+')"/><path d="'+s+'" fill="none" stroke="'+color+'" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function showStats(){
+ $('stats').innerHTML=labels.map((label,i)=>{
+  const value=report.totals[i],before=report.previous[i],dir=Math.sign(value-before);
+  const delta=before?(dir?icon(dir>0?'up':'down'):'')+pct(Math.abs(value-before),before):value?'신규':'–';
+  const comparison=before?('직전 '+period+'일 대비'):'이전 방문 없음';
+  return '<button type="button" class="stat" data-metric="'+i+'" aria-pressed="'+(i===metric)+'" aria-label="'+label+' '+fmt(value)+', 직전 기간 '+fmt(before)+'. 추이 보기"><span class="statName">'+icon(accents[i])+label+'</span><span class="statBody"><strong>'+fmt(value)+'</strong>'+spark(i)+'</span><span class="change"><b class="'+(dir>0?'pos':dir<0?'neg':'')+'">'+delta+'</b>'+comparison+'</span></button>';
+ }).join('');
+ $('stats').querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+  metric=i;
+  all('[data-metric]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===metric)));
+  drawPlot();
+ });
+}
+function hideTip(){point=-1;shown('hair',false);shown('tip',false);text('tip','')}
+function drawPlot(){
+ hideTip();
+ if(!report||$('visual').hidden)return;
+ text('trendTitle',labels[metric]+' 추이');text('plotNote',notes[metric]);
+ const root=$('plotSvg'),W=root.clientWidth,H=root.clientHeight;
+ if(W<40||H<40)return;
+ const values=report.days.map(d=>d.values[metric]),v=values.slice(period),p=values.slice(0,period);
+ const highest=Math.max(4,...values),scale=10**Math.floor(Math.log10(highest/4));
+ const step=[1,1.5,2,2.5,3,4,5,6,8,10].map(x=>Math.ceil(x*scale)).find(s=>s*4>=highest)||Math.ceil(highest/4);
+ const max=4*step,left=Math.max(27,fmt(max).length*7.4+10),top=11,w=W-left-17,h=H-top-29;
+ plotInfo={w,h,left,top,max,v};
+ let html='<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#059890" stop-opacity=".23"/><stop offset="1" stop-color="#059890" stop-opacity=".015"/></linearGradient></defs>';
+ for(let i=0;i<=4;i++){
+  const y=top+h*(4-i)/4;
+  html+='<path d="M'+left+' '+y+'h'+w+'" stroke="#e5eded" fill="none"/><text x="'+(left-10)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(step*i)+'</text>';
+ }
+ const ticks=period===7&&W>350?7:W<400?4:6;
+ for(let i=0;i<ticks;i++){
+  const x=Math.round(i*(period-1)/(ticks-1));
+  html+='<text x="'+(left+w*x/(period-1))+'" y="'+(H-4)+'" text-anchor="middle">'+dateText(report.days[period+x].day)+'</text>';
+ }
+ const main=linePath(v,w,h,top,left,max),last=top+h*(1-v[v.length-1]/max);
+ html+='<path d="'+main+'L'+(left+w)+' '+(top+h)+'H'+left+'Z" fill="url(#wash)"/>';
+ html+='<path d="'+linePath(p,w,h,top,left,max)+'" fill="none" stroke="#a1b7bb" stroke-width="1.85" stroke-linejoin="round" stroke-dasharray="5 4"/><path d="'+main+'" stroke="#007875" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+(left+w)+'" cy="'+last+'" r="4.4" fill="#007875" stroke="white" stroke-width="1.8"/>';
+ root.setAttribute('viewBox','0 0 '+W+' '+H);root.setAttribute('aria-label',labels[metric]+' 일별 추이와 직전 '+period+'일 비교');root.innerHTML=html;
+}
+function hint(i){
+ if(!report||!plotInfo)return;
+ const {w,h,left,top,max,v}=plotInfo;
+ point=Math.max(0,Math.min(period-1,i));
+ const now=report.days[point+period],prev=report.days[point];
+ const x=left+w*point/(period-1),y=top+h*(1-v[point]/max);
+ const tip=$('tip'),hair=$('hair');
+ hair.hidden=tip.hidden=false;hair.style.left=x+'px';hair.firstElementChild.style.top=(y-9)+'px';
+ tip.innerHTML='<div>'+safe(labels[metric])+'</div><b>'+fmt(now.values[metric])+'</b>'+dateText(now.day)+'<span><b>'+fmt(prev.values[metric])+'</b>'+dateText(prev.day)+'</span>';
+ tip.style.left=Math.max(0,Math.min($('plot').clientWidth-tip.offsetWidth,x>w/2?x-tip.offsetWidth-13:x+13))+'px';
+}
+function hover(e){if(plotInfo)hint(Math.round((period-1)*(e.clientX-$('plot').getBoundingClientRect().left-plotInfo.left)/plotInfo.w))}
+function bindChart(){
+ const plot=$('plot');
+ plot.addEventListener('pointerdown',hover);plot.addEventListener('pointermove',hover);
+ plot.onpointerleave=e=>{if(e.pointerType!=='touch')hideTip()};
+ plot.onblur=hideTip;
+ plot.onkeydown=e=>{
+  if(e.key==='Escape')hideTip();
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  hint(e.key==='Home'?0:e.key==='End'?period-1:point<0?(e.key==='ArrowLeft'?period-1:0):point+(e.key==='ArrowRight'?1:-1));
+ };
+ if(window.ResizeObserver)new ResizeObserver(drawPlot).observe(plot);else window.addEventListener('resize',drawPlot);
+}
+function labelOf(type,row){
+ const raw=row[0];
+ if(!raw||raw==='(not set)')return '미확인';
+ if(type==='countries'){
+  if(/^[a-z]{2}$/i.test(raw))try{return new Intl.DisplayNames(['ko'],{type:'region'}).of(raw.toUpperCase())}catch{}
+  return row[2]||raw;
+ }
+ if(raw==='(direct) / (none)')return '직접 방문';
+ if(raw==='(other)')return '기타';
+ return raw.replace(/ \/ organic$/,' / 자연 검색').replace(/ \/ referral$/,' / 추천 링크').replace(/ \/ email$/,' / 이메일').replace(/ \/ social$/,' / 소셜');
+}
+function rank(type){
+ const list=report[type],total=report.totals[2],sources=type==='sources';
+ const target=$(sources?'channels':'countries');
+ const top=list.slice(0,5);
+ const width=(count)=>Math.min(100,100*count/Math.max(1,total));
+ const bar=count=>'<span class="rail"><b style="width:'+width(count)+'%"></b></span>';
+ target.innerHTML=top.map(row=>{
+  const label=safe(labelOf(type,row)),count=row[1];
+  if(sources)return '<div class="channel"><div class="label"><span title="'+safe(row[0])+'">'+label+'</span><strong>'+fmt(count)+'<em>'+pct(count,total)+'</em></strong></div>'+bar(count)+'</div>';
+  return '<div class="country"><span title="'+label+'">'+label+'</span>'+bar(count)+'<strong>'+fmt(count)+'</strong></div>';
+ }).join('')||absent;
+ document.querySelector('[data-action="'+type+'"]').hidden=!list.length;
+}
+function showList(type){
+ if(!report)return;
+ const src=type==='sources',total=report.totals[2];
+ text('listHead',(src?'유입 경로':'접속 국가')+(mode==='demo'?' · 예시 데이터':''));
+ text('colName',src?'소스 / 매체':'국가');
+ text('listHint','최근 '+period+'일 · 방문 '+fmt(total)+'회 중 상위 '+report[type].length+'개'+(src?' · 직접 방문에는 유입 정보를 알 수 없는 경우도 포함됩니다.':''));
+ $('listRows').innerHTML=report[type].map(row=>'<tr><td>'+safe(src?row[0]:labelOf(type,row))+'</td><td>'+fmt(row[1])+'</td><td>'+pct(row[1],total)+'</td></tr>').join('');
+ $('list').showModal();
+}
+function deviceRing(){
+ const palette=['#006b6c','#4eb5a7','#e7b354','#8b9baa'],names=['데스크톱','모바일','태블릿','기타'];
+ const values=[0,0,0,0];
+ for(const [key,v] of report.devices){
+  const k=['desktop','mobile','tablet'].indexOf(key);values[k<0?3:k]+=v;
+ }
+ const n=values.reduce((a,b)=>a+b,0);
+ if(!n){$('devices').innerHTML=absent;return}
+ const segments=[],items=[];
+ let start=0;
+ values.forEach((v,i)=>{
+  if(v===0)return;
+  const end=start+v*100/n;
+  segments.push(palette[i]+' '+start+'% '+end+'%');start=end;
+  items.push('<div class="deviceLine" title="'+fmt(v)+'회"><span><i style="background:'+palette[i]+'"></i>'+names[i]+'</span><b>'+pct(v,n)+'</b></div>');
+ });
+ $('devices').innerHTML='<div class="ring" style="background:conic-gradient('+segments.join(',')+')"><div><small>방문</small><strong>'+fmt(n)+'</strong></div></div><div class="deviceList">'+items.join('')+'</div>';
+}
+function showLive(value=null,error=false){
+ const ok=!!value;
+ $('nowCard').parentElement.classList.toggle('off',!ok);
+ $('nowNumber').innerHTML=ok?'<b>'+fmt(value.value)+'</b>명':'<b>–</b>';
+ text('nowHint',ok?(value.bins?'분당 조회수 · ':'')+(mode==='demo'?'예시':clockText(value.at)+' 갱신'):error?'실시간 조회 실패 · 잠시 후 다시 시도합니다.':'실시간 통계 확인 중');
+ const bars=ok&&value.bins;
+ $('histogram').hidden=$('histogram').nextElementSibling.hidden=!bars;
+ if(!bars){$('histogram').replaceChildren();return}
+ const peak=Math.max(...bars,1);
+ $('histogram').innerHTML=bars.map((v,i)=>'<span title="'+(i===29?'현재':29-i+'분 전')+' · 조회 '+fmt(v)+'회"><b class="'+(v?'':'nil')+'" style="height:'+100*v/peak+'%"></b></span>').join('');
+}
+function renderAll(){
+ const d=report;
+ text('dates',dateText(d.days[period].day,true)+' – '+dateText(d.asOf,true)+'  ·  '+(d.zone==='Asia/Seoul'?'한국 시간':d.zone));
+ shown('visual',true);
+ showStats();drawPlot();rank('sources');rank('countries');deviceRing();showLive(d.now);
+ text('note',mode==='demo'?'화면 구성 확인용 예시입니다. 실제 방문 기록은 Google 계정으로 연결한 뒤 표시됩니다.':
+  d.totals.every(n=>!n)?'아직 집계된 기록이 없습니다. 속성 ID, CV 웹 스트림과 배포 상태를 확인하세요.':
+  'GA4 CV 웹 스트림 기준입니다. 오늘 통계는 처리 중일 수 있습니다.'+(d.threshold?' 일부 수치는 GA4의 집계 기준에 따라 생략되거나 추정될 수 있습니다.':''));
+ text('clock',mode==='demo'?'예시 데이터':'보고서 갱신 '+clockText(Date.now())+' · 기기 시간');
+}
+const storedName='cv.analytics.web.v1';
+const online=location.origin===PROD&&['/','/index.html','/viewanalytics','/viewanalytics/','/viewanalytics/index.html'].includes(location.pathname);
+const local=location.protocol==='file:'||['127.0.0.1','localhost'].includes(location.hostname);
+let connection=null,token='',expiration=0,timeout,refreshId,run=0,activeRequest,authCounter=0,googleLoading=false,popup=false,checking=false;
+function remember(){
+ try{
+  const row=JSON.parse(localStorage.getItem(storedName));
+  if(row)return {property:propertyID(row.property),client:clientID(row.client)};
+ }catch{}
+ return null;
+}
+function errorText(id,msg=''){text(id,msg);shown(id,!!msg)}
+function stop(){
+ ++run;++authCounter;checking=false;popup=false;
+ if(activeRequest)activeRequest.abort();activeRequest=null;
+ clearTimeout(timeout);clearInterval(refreshId);report=null;token='';expiration=0;plotInfo=null;metric=0;
+ all('dialog[open]').forEach(d=>d.close());hideTip();
+ for(const k of ['plotSvg','stats','channels','countries','devices','listRows','listHint','nowNumber','histogram','dates','note','clock','nowHint','notice'])$(k).replaceChildren();
+ ['error','settingsError','loginError'].forEach(id=>errorText(id));
+ $('reload').disabled=false;$('reload').classList.remove('busy');
+ shown('visual',false);shown('loading',false);
+}
+function view(kind){
+ mode=kind;
+ shown('gate',kind==='gate');shown('app',kind!=='gate');
+ shown('demoTag',kind==='demo');shown('secureTag',kind==='private');shown('lock',kind==='private');
+ shown('exit',kind==='demo'&&online);
+ const setupButton=$('openConfig');
+ setupButton.title=online?'연결 설정':'연결 방법';setupButton.setAttribute('aria-label',setupButton.title);
+ setupButton.querySelector('span').textContent=setupButton.title;
+}
+function googleReady(){
+ return typeof window.google?.accounts?.oauth2?.initTokenClient==='function';
+}
+function syncLogin(){
+ $('loginButton').disabled=!!connection&&(googleLoading||popup);
+ $('loginButton').querySelector('span').textContent=!connection?'Google Analytics 연결 설정':popup?'Google에서 계정 선택 중':googleLoading?'Google 로그인 준비 중':googleReady()?'Google 계정으로 연결':'Google 로그인 다시 준비';
+}
+function loadGoogle(){
+ if(!online||!connection||googleReady()||googleLoading)return;
+ googleLoading=true;syncLogin();
+ const tag=document.createElement('script');
+ let settled=false;
+ function settle(ok){
+  if(settled)return;
+  settled=true;clearTimeout(limit);googleLoading=false;
+  if(!ok){tag.remove();if(mode==='gate')errorText('loginError','Google 로그인을 준비하지 못했습니다. 연결 상태와 콘텐츠 차단 설정을 확인해 주세요.')}
+  syncLogin();
+ }
+ const limit=setTimeout(()=>settle(false),14000);
+ tag.src='https://accounts.google.com/gsi/client';tag.async=true;
+ tag.onload=()=>settle(googleReady());tag.onerror=()=>settle(false);
+ document.head.append(tag);
+}
+function gate(msg=''){
+ stop();view('gate');
+ text('gateNote',connection?'CV 웹 스트림을 볼 수 있는 Google 계정을 선택하세요. 인증 후 이 화면에 방문 통계가 표시됩니다.':'먼저 이 브라우저에서 CV 사이트의 Google Analytics 연결을 설정하세요.');
+ errorText('loginError',msg);syncLogin();if(connection)loadGoogle();
+}
+function validSession(){
+ if(mode!=='private')return false;
+ if(!token||Date.now()>=expiration){gate('인증이 만료됐습니다. Google 계정으로 다시 연결하세요.');return false}
+ return true;
+}
+function connect(){
+ errorText('loginError');
+ if(!online||!connection){openSettings();return}
+ if(!googleReady()){loadGoogle();return}
+ if(popup)return;
+ const serial=++authCounter;
+ popup=true;syncLogin();
+ const fail=msg=>{
+  if(authCounter!==serial)return;
+  ++authCounter;popup=false;syncLogin();errorText('loginError',msg);
+ };
+ try{
+  const lib=window.google.accounts.oauth2;
+  const auth=lib.initTokenClient({
+   client_id:connection.client,scope:SCOPE,include_granted_scopes:false,prompt:'select_account',
+   callback:r=>{
+    if(serial!==authCounter||mode!=='gate')return;
+    if(!r?.access_token||r.error)return fail('Google 인증이 완료되지 않았습니다. 계정과 테스트 사용자 설정을 확인하세요.');
+    if(!lib.hasGrantedAllScopes(r,SCOPE))return fail('통계 조회에는 Google Analytics 읽기 권한이 필요합니다.');
+    const seconds=Number(r.expires_in);
+    if(!Number.isFinite(seconds)||seconds<30)return fail('유효한 인증 시간을 확인하지 못했습니다. 다시 연결하세요.');
+    stop();view('private');token=r.access_token;
+    const ttl=(Math.min(3600,seconds)-15)*1000;
+    expiration=Date.now()+ttl;
+    timeout=setTimeout(()=>gate('인증 시간이 끝났습니다. 다시 연결하세요.'),ttl);
+    refreshId=setInterval(()=>{if(!document.hidden&&report&&validSession())realtime()},60000);
+    refresh();
+   },
+   error_callback:e=>fail(e?.type==='popup_closed'?'로그인 창이 닫혔습니다. 다시 연결할 수 있어요.':'로그인 창을 열지 못했습니다. 팝업을 허용하고 승인된 JavaScript 원본을 확인하세요.')
+  });
+  auth.requestAccessToken();
+ }catch{fail('Google 로그인 설정을 확인하세요. 클라이언트 유형은 웹 애플리케이션이어야 합니다.')}
+}
+async function realtime(){
+ if(!validSession()||checking||!report||!activeRequest)return;
+ checking=true;
+ const serial=run;
+ const request=byMin=>requestGA('runRealtimeReport',nowBody(byMin),connection.property,token,activeRequest.signal);
+ try{
+  const [amount,detail]=await Promise.allSettled([request(false),request(true)]);
+  if(serial!==run||!validSession())return;
+  const denied=[amount,detail].find(x=>x.status==='rejected'&&x.reason?.status===401);
+  if(denied){gate(denied.reason.message);return}
+  if(amount.status!=='fulfilled')throw Error('realtime');
+  report.now=readRealtime(amount.value,detail.value);showLive(report.now);
+ }catch{if(serial===run)showLive(null,true)}
+ finally{if(serial===run)checking=false}
+}
+async function refresh(){
+ if(mode==='gate')return;
+ const serial=++run;
+ activeRequest?.abort();checking=false;report=null;hideTip();
+ const now=Date.now();
+ all('[data-days]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.days)===period)));
+ shown('visual',false);shown('loading',true);errorText('error');
+ text('dates','오늘 포함 최근 '+period+'일');
+ $('reload').disabled=true;$('reload').classList.add('busy');
+ try{
+  if(mode==='demo'){
+   report=example(period,now);
+  }else{
+   if(!validSession())return;
+   activeRequest=new AbortController();
+   const results=await requestGA('batchRunReports',batchBody(period),connection.property,token,activeRequest.signal);
+   if(serial!==run||!validSession())return;
+   report=readBatch(results,period,now);
+  }
+  renderAll();
+  text('notice','최근 '+period+'일 방문자 '+fmt(report.totals[0])+'명');
+  if(mode==='private')realtime();
+ }catch(err){
+  if(serial!==run)return;
+  if([401,403].includes(err.status)){gate(err.message);return}
+  shown('visual',false);
+  errorText('error',err.message||'조회할 수 없습니다. 연결 설정을 확인하고 다시 시도하세요.');
+ }finally{
+  if(serial===run){shown('loading',false);$('reload').disabled=false;$('reload').classList.remove('busy')}
+ }
+}
+function preview(){stop();view('demo');refresh()}
+function openSettings(){
+ errorText('settingsError');
+ const saved=online?remember():null;
+ $('property').value=connection?.property||'';
+ $('client').value=connection?.client||'';
+ $('remember').checked=!!saved||!connection;
+ $('how').open=!online;
+ shown('clear',!!connection&&online);shown('apply',online);shown('config',online);shown('done',!online);
+ text('setupInfo',online?'CV 웹 스트림만 조회합니다. 설정을 적용한 뒤 Google 계정으로 연결하세요.':
+ '현재는 미리보기입니다. 실제 통계 연결은 GitHub에 배포한 후 /viewanalytics 또는 /#viewanalytics에서 진행하세요. 기기에 저장한 파일에서는 로그인하지 않습니다.');
+ $('settings').showModal();$('settings').scrollTop=0;
+}
+function saveConfig(e){
+ e.preventDefault();
+ if(!online)return;
+ let field=$('property');
+ try{
+  const property=propertyID(field.value);
+  field=$('client');const client=clientID(field.value);
+  connection={property,client};
+ }catch(err){errorText('settingsError',err.message);field.focus();return}
+ let warning='';
+ try{
+  if($('remember').checked)localStorage.setItem(storedName,JSON.stringify(connection));
+  else localStorage.removeItem(storedName);
+ }catch{warning='브라우저의 ID 저장 설정을 변경할 수 없어 현재 탭에만 적용했습니다.'}
+ gate(warning);
+}
+function bind(){
+ if(!local&&window.top!==window.self){document.body.textContent='통계는 새 탭에서 직접 열어 주세요.';return}
+ all('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
+ $('cvLink').href=online?'/':local?(location.pathname.startsWith('/viewanalytics')?'/#cv':'#cv'):PROD+'/';
+ const update=document.querySelector('[data-action="merge"]');
+ update.hidden=!local;update.setAttribute('aria-label','CV 업데이트');
+ $('loginButton').onclick=connect;
+ $('config').onsubmit=saveConfig;
+ $('clear').onclick=()=>{
+  try{localStorage.removeItem(storedName)}catch{errorText('settingsError','브라우저에서 저장된 ID를 지울 수 없습니다. 사이트 데이터 설정을 확인하세요.');return}
+  connection=null;$('config').reset();gate();
+ };
+ all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+ all('[data-days]').forEach(b=>b.onclick=()=>{const value=Number(b.dataset.days);if(value!==period){period=value;refresh()}});
+ $('reload').onclick=()=>{refresh();if(mode==='demo'){text('clock','예시 갱신 '+clockText(Date.now()));}};
+ all('[data-action]').forEach(button=>button.onclick=async()=>{
+  const name=button.dataset.action;
+  if(name==='lock'||name==='exit'){gate();return}
+  if(name==='setup'){openSettings();return}
+  if(name==='demo'){preview();return}
+  if(name==='sources'||name==='countries'){showList(name);return}
+  if(name==='merge'){$('merge').showModal();return}
+  if(name==='copyOrigin'){
+   try{await navigator.clipboard.writeText(PROD);button.textContent='복사됨'}
+   catch{const r=document.createRange();r.selectNodeContents(button.parentNode.querySelector('code'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);button.textContent='직접 복사'}
+   setTimeout(()=>button.textContent='복사',2500);
+  }
+ });
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&mode==='private'&&validSession()&&report&&Date.now()-(report.now?.at||0)>60000)realtime();
+ });
+ window.addEventListener('pagehide',()=>{if(mode==='private'||popup){stop();view('gate')}});
+ window.addEventListener('pageshow',e=>{if(e.persisted&&online)gate()});
+ bindChart();
+ if(online){connection=remember();gate()}
+ else if(local){
+  wireMerge();
+  if(location.hash==='#gate')gate();else preview();
+ }else preview();
+}
+bind();
 })();
 </script>
 </body>
